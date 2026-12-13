@@ -36,7 +36,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --p-bg: #ffffff; --p-surface: #f2f3f6; --p-ink: #0e1530; --p-muted: #4a5373;
-  --p-accent: #0061f3; --p-accent-ink: #ffffff; --p-action: #0061f3; --p-action-ink: #ffffff;
+  --p-accent: #0061f3; --p-accent-ink: #ffffff; --p-action: #001a89; --p-action-ink: #ffffff;
   --p-inv-bg: #001a89; --p-inv-surface: #0b2697; --p-inv-ink: #ffffff; --p-inv-muted: #c9d3f5;
   --p-inv-accent: #ffffff; --p-inv-accent-ink: #001a89; --p-inv-action: #ffffff; --p-inv-action-ink: #001a89;
   --font-display: "Readex Pro", system-ui, sans-serif;
@@ -78,61 +78,74 @@
   .footer .nav__logo img { height: 36px; }
   .hero__mark { display: inline-block; height: .78em; width: auto; vertical-align: -.08em; margin-inline-end: .12em; }
 
-  /* the hero's frame: the brand blue, flat (gradients only inside the logo, so no fade mask) */
-  .hero--centred .hero__window { --ground-bg: #0061f3; background: #0061f3; -webkit-mask-image: none; mask-image: none; }
+  /* the hero's frame: the app's light gray ground, flat (gradients only inside the logo) */
+  .hero--centred .hero__window { --ground-bg: #eef1f6; background: #eef1f6; -webkit-mask-image: none; mask-image: none; }
 
-  /* PANIVO's own UI, drawn as it is in the app: white slips on light grey, the doctor's photo circle */
-  .pv { --pv-blue: #0061f3; --pv-ink: #001a89; --pv-text: #0e1530; --pv-muted: #4a5373; --pv-line: #e3e6ee; --pv-ground: #f2f3f6; --pv-wash: #eaf1ff; --pv-card: #ffffff; --pv-blue-text: #0052cc; --pv-plate: #001a89;
+  /* PANIVO's own UI, drawn as the app draws it: the doctor's letterhead. White paper, the name in ink,
+     the double blue rule (4px + 6px + 1px), WhatsApp on the ink plate beside an outlined call button */
+  .pv { --pv-blue: #0061f3; --pv-ink: #001a89; --pv-text: #0e1530; --pv-muted: #4a5373; --pv-line: #e4e7ee; --pv-ground: #f6f7fa; --pv-wash: #eef3ff; --pv-card: #ffffff; --pv-blue-text: #0052cc;
         font-family: var(--font-text); color: var(--pv-text); text-align: start; }
-  .pv-win { background: var(--pv-card); border-radius: 16px; box-shadow: 0 1px 2px rgb(14 21 48 / .08), 0 24px 48px -16px rgb(0 26 137 / .35); overflow: hidden; }
-  .pv-win__bar { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border-bottom: 1px solid var(--pv-line); font-size: 13px; color: var(--pv-muted); }
+  .pv-win { background: var(--pv-card); border-radius: 16px; box-shadow: 0 1px 2px rgb(14 21 48 / .06), 0 24px 48px -20px rgb(0 26 137 / .3); overflow: hidden; }
+  .pv-win__bar { display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 20px; border-bottom: 1px solid var(--pv-line); font-size: 13px; color: var(--pv-muted); }
   .pv-win__bar img { height: 20px; width: auto; }
   .pv-win__bar .sp { flex: 1; }
   .pv-win__body { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 420px; }
-  .pv-side { border-inline-end: 1px solid var(--pv-line); padding: 12px; display: grid; align-content: start; gap: 6px; background: var(--pv-ground); }
-  .pv-search { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 12px; background: var(--pv-card); border: 1px solid var(--pv-line); font-size: 14px; color: var(--pv-text); }
-  .pv-search svg { width: 16px; height: 16px; color: var(--pv-blue); flex: none; }
-  .pv-count { font-size: 12px; color: var(--pv-muted); padding: 4px 4px 0; }
-  .pv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 10px 12px; border-radius: 12px; font-size: 13px; }
-  .pv-row b { font-weight: 600; color: var(--pv-text); }
+  .pv-side { border-inline-end: 1px solid var(--pv-line); padding: 16px; display: grid; align-content: start; gap: 8px; background: var(--pv-ground); }
+  .pv-search { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 44px; padding-inline: 14px 5px; border-radius: 14px; background: var(--pv-card); box-shadow: 0 0 0 1px rgb(0 26 137 / .08); font-size: 14px; color: var(--pv-muted); }
+  .pv-search i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--pv-ink); color: #fff; flex: none; font-style: normal; }
+  .pv-search svg { width: 16px; height: 16px; }
+  .pv-count { font-size: 12px; color: var(--pv-muted); padding: 6px 4px 0; }
+  .pv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 12px 14px; border-radius: 14px; font-size: 13px; }
+  .pv-row b { font-weight: 600; color: var(--pv-ink); }
   .pv-row span { grid-column: 1 / -1; color: var(--pv-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pv-row.is-on { background: var(--pv-card); box-shadow: 0 1px 2px rgb(14 21 48 / .08); }
+  .pv-row.is-on { background: var(--pv-card); box-shadow: 0 0 0 1px var(--pv-line); }
   .pv-row .pv-chip { grid-column: auto; color: var(--pv-ink); }
-  .pv-shelf { background: var(--pv-ground); padding: 20px 24px 40px; display: grid; gap: 12px; }
-  .pv-shelf__h { font-size: 18px; font-weight: 600; }
-  .pv-chip { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; background: transparent; color: var(--pv-ink); box-shadow: inset 0 0 0 1px var(--pv-ink); font-size: 11px; font-weight: 500; white-space: nowrap; }
-  .pv-open { padding: 20px 24px; display: grid; align-content: start; gap: 12px; }
-  .pv-slip { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: start; padding: 16px 18px; border-radius: 16px; background: var(--pv-card); border: 1px solid var(--pv-line); }
-  .pv-slip__name { font-size: 20px; font-weight: 600; color: var(--pv-text); }
-  .pv-slip__role, .pv-slip__place { font-size: 13px; color: var(--pv-muted); }
-  .pv-slip .pv-ava { grid-row: 1 / span 4; grid-column: 2; }
-  /* the doctor's photo: until the clinic sends one, the first letter of the name holds its place */
-  .pv-ava { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--pv-wash); color: var(--pv-blue-text); font-size: 26px; font-weight: 700; line-height: 1; flex: none; }
-  .pv-ava--lg { width: 96px; height: 96px; font-size: 32px; }
-  .pv-ava--xl { width: 160px; height: 160px; font-size: 56px; }
-  .pv-profile { display: grid; justify-items: center; gap: 6px; width: min(100%, 380px); padding: 32px 28px 28px; border-radius: 24px; background: var(--pv-card); box-shadow: 0 1px 2px rgb(14 21 48 / .08), 0 24px 48px -16px rgb(0 26 137 / .25); text-align: center; }
-  .pv-profile .pv-ava { margin-bottom: 10px; }
-  .pv-profile .pv-chip { margin-top: 6px; }
-  .pv-profile .pv-wa { width: 100%; margin-top: 14px; }
-  .pv-fact { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--pv-line); font-size: 13px; }
-  .pv-fact:last-of-type { border-bottom: 0; }
+  .pv-chip { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: transparent; color: var(--pv-ink); box-shadow: inset 0 0 0 1px var(--pv-ink); font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .pv-open { padding: 24px; display: grid; align-content: start; gap: 12px; }
+  /* the doctor's photo: until the clinic sends an approved one, the first letter of the name holds its place */
+  .pv-ava { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--pv-wash); color: var(--pv-blue-text); font-size: 24px; font-weight: 700; line-height: 1; flex: none; }
+  .pv-ava--lg { width: 104px; height: 104px; font-size: 34px; }
+  .pv-rule { height: 11px; border-top: 4px solid var(--pv-blue); border-bottom: 1px solid var(--pv-blue); }
+  /* a doctor card: a small letterhead */
+  .pv-card { display: grid; gap: 4px; padding: 20px; border-radius: 20px; background: var(--pv-card); box-shadow: 0 0 0 1px var(--pv-line), 0 14px 34px -20px rgb(0 26 137 / .3); }
+  .pv-card .pv-ava { margin-bottom: 10px; }
+  .pv-card .pv-rule { margin: 12px 0 8px; }
+  .pv-name { font-size: 18px; font-weight: 700; color: var(--pv-ink); line-height: 1.4; }
+  .pv-role, .pv-meta { font-size: 13px; color: var(--pv-muted); }
+  .pv-place { font-size: 14px; }
+  .pv-meta { display: flex; align-items: center; gap: 10px; }
+  .pv-acts { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-top: 12px; }
+  .pv-wa, .pv-call { display: flex; align-items: center; justify-content: center; gap: 7px; height: 46px; border-radius: 13px; font-size: 14px; font-weight: 700; }
+  .pv-wa { background: var(--pv-ink); color: #fff; }
+  .pv-call { background: var(--pv-card); color: var(--pv-ink); box-shadow: inset 0 0 0 1.5px var(--pv-ink); }
+  .pv-wa svg, .pv-call svg { width: 18px; height: 18px; flex: none; }
+  /* the doctor page: photo and name, the rule, then about, treats, facts */
+  .pv-letter { display: grid; gap: 4px; }
+  .pv-letter__head { display: grid; justify-items: center; text-align: center; gap: 4px; }
+  .pv-letter__head .pv-ava { margin-bottom: 10px; }
+  .pv-letter__head .pv-name { font-size: 22px; }
+  .pv-letter .pv-rule { margin: 16px 0 4px; }
+  .pv-h { font-size: 16px; font-weight: 700; color: var(--pv-ink); margin-top: 16px; }
+  .pv-p { font-size: 14px; line-height: 1.8; }
+  .pv-treats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .pv-treats span { padding: 6px 12px; border-radius: 10px; background: var(--pv-ground); box-shadow: inset 0 0 0 1px var(--pv-line); font-size: 13px; }
+  .pv-fact { display: grid; padding: 10px 0; border-bottom: 1px solid var(--pv-line); }
   .pv-fact small { color: var(--pv-muted); font-size: 12px; }
   .pv-fact b { font-weight: 600; font-size: 15px; }
-  .pv-wa { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 14px; background: var(--pv-plate); color: #fff; font-size: 15px; font-weight: 600; }
-  .pv-wa svg { width: 20px; height: 20px; flex: none; }
-  .pv-note { font-size: 12px; color: var(--pv-muted); }
-  .pv-bubble { justify-self: start; max-width: 92%; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--pv-card); border: 1px solid var(--pv-line); font-size: 13px; line-height: 1.6; }
+  .pv-bubble { justify-self: start; max-width: 92%; padding: 12px 14px; border-radius: 14px 14px 14px 4px; background: var(--pv-card); box-shadow: 0 0 0 1px var(--pv-line); font-size: 13px; line-height: 1.7; }
   .pv-bubble small { display: block; margin-top: 4px; color: var(--pv-muted); font-size: 11px; direction: ltr; text-align: end; }
-  .pv-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-  .pv-tile { display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 104px; padding: 12px 6px; border-radius: 16px; background: var(--pv-card); color: var(--pv-text); font-size: 14px; font-weight: 500; text-align: center; line-height: 1.3; }
-  .pv-tile svg { width: 26px; height: 26px; color: var(--pv-ink); }
-  .pv-band { background: var(--pv-blue); color: #fff; padding: 28px 24px 32px; display: grid; gap: 18px; }
-  .pv-band__h { font-size: 26px; font-weight: 600; line-height: 1.3; }
-  .pv-band .pv-search { height: 48px; border: 0; }
+  /* the home screen: the gray search sheet with text chips, then a section over the rule */
+  .pv-sheet { background: var(--pv-ground); padding: 28px 24px 26px; display: grid; gap: 16px; }
+  .pv-sheet__h { font-size: 26px; font-weight: 700; line-height: 1.3; color: var(--pv-ink); }
+  .pv-sheet .pv-search { height: 54px; }
+  .pv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pv-chips span { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--pv-card); box-shadow: inset 0 0 0 1px #cfd5e1; font-size: 13px; font-weight: 500; }
+  .pv-sect { background: var(--pv-card); padding: 22px 24px 40px; display: grid; gap: 12px; }
+  .pv-sect__h { font-size: 20px; font-weight: 700; color: var(--pv-ink); }
 
-  /* the hero's window: the result, its source line and the WhatsApp button arrive step by step (data-ly-steps) */
+  /* the hero's window: the result card and its two buttons arrive step by step (data-ly-steps) */
   .hero__window .pv-win__body { min-height: 440px; }
-  .hero__window .pv-open { gap: 8px; padding-top: 16px; }
+  .hero__window .pv-open { gap: 10px; padding-top: 20px; }
 
   /* the app frame (sections-library.md, app-frame), RTL: the list on the right, the open profile on the left */
   .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -155,23 +168,20 @@
     .pv-win__body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .hero__window .pv-side { display: none; }
     .hero__window .pv-win__bar .sp ~ span { display: none; }
-    .pv-open { padding: 14px; }
-    .pv-slip__name { font-size: 18px; }
-    .pv-ava { width: 60px; height: 60px; font-size: 22px; }
-    .pv-ava--xl { width: 120px; height: 120px; font-size: 44px; }
-    .pv-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pv-open { padding: 16px; }
+    .pv-ava { width: 56px; height: 56px; font-size: 20px; }
   }
   .app .pv-open { padding: 28px 32px; }
 
   /* the steps' panels: one height for the group, the piece rising from the panel's foot */
-  #steps .panel { --p-h: 300px; background: #f2f3f6; }
+  #steps .panel { --p-h: 320px; background: #f6f7fa; }
   #steps .panel .pv-piece { position: absolute; inset-inline: 24px; top: 32px; }
   @media (max-width: 639px) { #steps .panel { --p-h: 240px; } #steps .panel .pv-piece { inset-inline: 16px; top: 20px; } }
 
-  /* the specialties' frame: the app's blue search band, as on its home screen */
-  #specialties .frame { background: #0061f3; }
-  #specialties .frame .pv-piece { position: absolute; inset-inline: 40px; top: 48px; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 48px -16px rgb(0 26 137 / .45); }
-  @media (max-width: 639px) { #specialties .frame .pv-piece { inset-inline: 16px; top: 24px; } .pv-band { padding: 20px 16px 24px; } .pv-band__h { font-size: 20px; } }
+  /* the specialties' frame: the app's home screen, the gray search sheet over its first section */
+  #specialties .frame { background: #eef1f6; }
+  #specialties .frame .pv-piece { position: absolute; inset-inline: 40px; top: 48px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px #e4e7ee, 0 24px 48px -20px rgb(0 26 137 / .3); }
+  @media (max-width: 639px) { #specialties .frame .pv-piece { inset-inline: 16px; top: 24px; } .pv-sheet { padding: 20px 16px; } .pv-sheet__h { font-size: 20px; } }
 
   /* right to left: a text block takes its whole column (its words still start on the right), so every
      block's box sits on the column lines on both sides, as a left-to-right page's would */
@@ -184,26 +194,27 @@
   #consent .mo-lt__type { font-size: clamp(48px, 6.4vw, 96px); }
   #consent p { font-size: var(--t-lead); color: var(--muted); }
   #consent .pv-seal { display: grid; place-items: center; }
+  #consent .pv-seal .pv-letter { width: min(100%, 380px); padding: 32px 28px 28px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px #e4e7ee, 0 24px 48px -20px rgb(0 26 137 / .3); }
 
-  #faq .pv-fix { --p-h: 168px; background: #f2f3f6; margin-top: var(--s-5); }
-  #faq .pv-fix .pv-piece { position: absolute; inset-inline: 24px; top: 50%; transform: translateY(-50%); }
+  #faq .pv-ask { --p-h: 168px; background: #f6f7fa; margin-top: var(--s-5); }
+  #faq .pv-ask .pv-piece { position: absolute; inset-inline: 24px; top: 50%; transform: translateY(-50%); }
   /* the specialties' frame is square on a desktop, so the section ends level with its neighbours */
   @media (min-width: 1024px) { #specialties .frame { aspect-ratio: 1 / 1; height: auto; } }
   /* a phone: the open profile shows two facts whole, and the blue band its tiles whole */
   @media (max-width: 639px) {
     .app.ui { grid-template-rows: auto; }
-    .app .pv-fact:nth-of-type(n+3) { display: none; }
+    .app .pv-letter .pv-p, .app .pv-letter .pv-treats { display: none; }
     #specialties .frame { aspect-ratio: auto; height: auto; }
     #specialties .frame .pv-piece { position: static; margin: 16px; }
-    #specialties .pv-shelf { display: none; }
+    #specialties .pv-sect { display: none; }
   }
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"/"},{"@type":"ListItem","position":2,"name":"ما هو بانيفو؟","item":"/intro"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"هل استخدام بانيفو مجاني؟","acceptedAnswer":{"@type":"Answer","text":"نعم. البحث وقراءة الملفات ومراسلة العيادة لا تكلّفك شيئًا، ولا تحتاج إلى حساب."}},
-{"@type":"Question","name":"هل أحجز الموعد من الموقع؟","acceptedAnswer":{"@type":"Answer","text":"لا. يفتح زر واتساب محادثة مع العيادة، وتتفق معها على الموعد مباشرة."}},
-{"@type":"Question","name":"من أين تأتي معلومات الطبيب؟","acceptedAnswer":{"@type":"Answer","text":"من مصدر نذكره في ملف الطبيب، مثل الموقع الرسمي للعيادة، مع تاريخ آخر تحقق منه."}},
+{"@type":"Question","name":"هل أحجز الموعد من الموقع؟","acceptedAnswer":{"@type":"Answer","text":"لا. يفتح زر واتساب محادثة مع العيادة، أو يتصل زر «اتصال» بها، وتتفق معها على الموعد مباشرة."}},
+{"@type":"Question","name":"من أين تأتي معلومات الطبيب؟","acceptedAnswer":{"@type":"Answer","text":"من الطبيب نفسه أو من مصادر موثوقة مثل الموقع الرسمي للعيادة، ونسجّل تاريخ آخر تحقق منها."}},
 {"@type":"Question","name":"هل يعلم الطبيب أن ملفه منشور؟","acceptedAnswer":{"@type":"Answer","text":"نعم. لا ننشر أي ملف دون موافقة الطبيب، ولا نعرض صورته إلا بإذنه."}},
 {"@type":"Question","name":"وجدت معلومة خاطئة، فماذا أفعل؟","acceptedAnswer":{"@type":"Answer","text":"راسلنا بالبريد الإلكتروني المذكور في صفحة طلب التصحيح، فنراجع رسالتك ونحدّث الملف."}},
 {"@type":"Question","name":"هل يصلح بانيفو للحالات الطارئة؟","acceptedAnswer":{"@type":"Answer","text":"لا. بانيفو دليل معلومات وليس جهة رعاية صحية. في الحالات الطارئة اتصل بالرقم 997 أو 911."}}]}</script>
@@ -264,6 +275,7 @@
 <!-- icons drawn once -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z"/></symbol>
+  <symbol id="call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h3.5l1.8 4.4-2.3 1.5a11 11 0 0 0 6.1 6.1l1.5-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></symbol>
   <symbol id="find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -273,29 +285,29 @@
       <div class="hero__c">
         <a class="pill" href="#specialties"><span>الرياض · 5 تخصصات</span><span class="muted">تعرّف إليها</span></a>
         <h1 id="hero-h" aria-label="بانيفو: دليل أطباء الرياض بموافقتهم"><img class="hero__mark" src="/brand/mark.webp" alt="" width="256" height="256"> دليل أطباء الرياض بموافقتهم</h1>
-        <p class="hero__lead">أطباء سعوديون وأخصائيو علاج طبيعي في 5 تخصصات. تقرأ ملف الطبيب، ثم تراسل العيادة عبر واتساب مباشرة، دون حساب ودون رسوم.</p>
+        <p class="hero__lead">أطباء سعوديون وأخصائيو علاج طبيعي في 5 تخصصات. تقرأ ملف الطبيب، ثم تراسل العيادة عبر واتساب أو تتصل بها مباشرة، دون حساب ودون رسوم.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/">ابحث عن طبيبك<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       </div>
-      <div class="hero__window" role="img" aria-label="بانيفو يعرض نتيجة البحث عن تقويم الأسنان: ملف طبيب، وزر مراسلة العيادة عبر واتساب">
+      <div class="hero__window" role="img" aria-label="بانيفو يعرض نتيجة البحث عن تقويم الأسنان: بطاقة طبيب، وزرا مراسلة العيادة عبر واتساب والاتصال بها">
         <div class="ly-piece pv pv-win" aria-hidden="true">
           <div class="pv-win__bar"><img src="/brand/wordmark-header.webp" alt="" width="480" height="154"><span class="sp"></span><span>الرياض · أسنان</span></div>
           <div class="pv-win__body">
             <div class="pv-side">
-              <div class="pv-search"><svg><use href="#find"/></svg>تقويم الأسنان</div>
+              <div class="pv-search">تقويم الأسنان<i><svg><use href="#find"/></svg></i></div>
               <div class="pv-count">أطباء الأسنان في الرياض</div>
               <div class="pv-row is-on"><b>د. خالد الزهراني</b><span>استشاري تقويم الأسنان · عيادات ابتسامة الرياض</span></div>
               <div class="pv-row"><b>د. لمى الغامدي</b><span>أخصائية تجميل الأسنان · مجمع الروابي الطبي</span></div>
             </div>
             <div class="pv-open" data-ly-steps="900">
-              <div class="pv-slip" data-step>
-                <span class="pv-chip" style="justify-self:start">ملف تجريبي</span>
-                <span class="pv-slip__name">د. خالد الزهراني</span>
-                <span class="pv-slip__role">استشاري تقويم الأسنان · 13 سنة خبرة</span>
-                <span class="pv-slip__place">عيادات ابتسامة الرياض، حي الصحافة</span>
+              <div class="pv-card" data-step>
                 <span class="pv-ava">خ</span>
+                <span class="pv-name">د. خالد الزهراني</span>
+                <span class="pv-role">استشاري تقويم الأسنان</span>
+                <div class="pv-rule"></div>
+                <span class="pv-place">عيادات ابتسامة الرياض، حي الصحافة</span>
+                <span class="pv-meta">13 سنة خبرة <span class="pv-chip">ملف تجريبي</span></span>
+                <div class="pv-acts"><div class="pv-wa"><svg><use href="#wa"/></svg>واتساب</div><div class="pv-call"><svg><use href="#call"/></svg>اتصال</div></div>
               </div>
-              <div class="pv-note" data-step>المصدر: بيانات تجريبية للعرض فقط · تحقق 2026/10/18</div>
-              <div class="pv-wa" data-step><svg><use href="#wa"/></svg>راسل العيادة عبر واتساب</div>
             </div>
           </div>
         </div>
@@ -308,14 +320,14 @@
       <div class="grid grid--top">
         <h2 class="span-5" id="app-h">ملف كل طبيب في صفحة واحدة</h2>
         <div class="span-6 start-7 stack-4">
-          <p class="muted">تختار التخصص فتظهر قائمة الأطباء، ثم تفتح الملف فتجد العيادة والحي وسنوات الخبرة واللغات، مع مصدر المعلومات وتاريخ آخر تحقق منها.</p>
+          <p class="muted">تختار التخصص فتظهر قائمة الأطباء، ثم تفتح الملف فتقرأ نبذة الطبيب وما يعالجه، ثم عيادته وحيّه وسنوات خبرته واللغات التي يتحدثها.</p>
           <p><a class="link" href="/riyadh/dermatology">افتح قسم الجلدية</a></p>
         </div>
       </div>
-      <div class="ui app fill pv" role="img" aria-label="قائمة أطباء الجلدية في الرياض بجانب ملف د. سارة القحطاني المفتوح، مع مصدر كل معلومة">
+      <div class="ui app fill pv" role="img" aria-label="قائمة أطباء الجلدية في الرياض بجانب ملف د. سارة القحطاني المفتوح: نبذتها، وما تعالجه، ومعلوماتها، وزرا التواصل">
         <div class="app__pane app__pane--list">
           <div class="pv-side" aria-hidden="true">
-            <div class="pv-search"><svg><use href="#find"/></svg>جلدية</div>
+            <div class="pv-search">جلدية<i><svg><use href="#find"/></svg></i></div>
             <div class="pv-count">أطباء في الرياض</div>
             <div class="pv-row is-on"><b>د. سارة القحطاني</b><span class="pv-chip" style="grid-column:auto">تجريبي</span><span>استشارية جلدية · مجمع الروابي الطبي</span></div>
             <div class="pv-row"><b>د. فيصل العتيبي</b><span class="pv-chip" style="grid-column:auto">تجريبي</span><span>أخصائي جلدية · عيادات النخبة</span></div>
@@ -331,20 +343,23 @@
         </div>
         <div class="app__pane app__pane--open">
           <div class="pv-open" aria-hidden="true">
-            <div class="pv-slip">
-              <span class="pv-chip" style="justify-self:start">ملف تجريبي</span>
-              <span class="pv-slip__name">د. سارة القحطاني</span>
-              <span class="pv-slip__role">استشارية جلدية</span>
-              <span class="pv-slip__place">مجمع الروابي الطبي، حي الملقا</span>
-              <span class="pv-ava pv-ava--lg">س</span>
+            <div class="pv-letter">
+              <div class="pv-letter__head">
+                <span class="pv-ava pv-ava--lg">س</span>
+                <span class="pv-name">د. سارة القحطاني</span>
+                <span class="pv-role">استشارية جلدية · مجمع الروابي الطبي</span>
+                <span class="pv-chip">ملف تجريبي</span>
+              </div>
+              <div class="pv-rule"></div>
+              <span class="pv-h">نبذة</span>
+              <p class="pv-p">استشارية أمراض جلدية بخبرة في علاج حب الشباب والأكزيما ومشكلات الشعر والأظافر.</p>
+              <span class="pv-h">تعالج</span>
+              <div class="pv-treats"><span>حب الشباب</span><span>الأكزيما</span><span>الصدفية</span><span>تساقط الشعر</span></div>
+              <span class="pv-h">المعلومات</span>
+              <div class="pv-fact"><small>العيادة</small><b>مجمع الروابي الطبي</b></div>
+              <div class="pv-fact"><small>الحي</small><b>حي الملقا، الرياض</b></div>
+              <div class="pv-fact"><small>الخبرة</small><b>14 سنة</b></div>
             </div>
-            <div>
-              <div class="pv-fact"><small>العيادة</small><b>مجمع الروابي الطبي</b><small>بيانات تجريبية للعرض فقط · تحقق 2026/10/18</small></div>
-              <div class="pv-fact"><small>الحي</small><b>حي الملقا، الرياض</b><small>بيانات تجريبية للعرض فقط · تحقق 2026/10/18</small></div>
-              <div class="pv-fact"><small>الخبرة</small><b>14 سنة</b><small>بيانات تجريبية للعرض فقط · تحقق 2026/10/18</small></div>
-              <div class="pv-fact"><small>اللغات</small><b>العربية، الإنجليزية</b><small>بيانات تجريبية للعرض فقط · تحقق 2026/10/18</small></div>
-            </div>
-            <div class="pv-wa"><svg><use href="#wa"/></svg>راسل العيادة عبر واتساب</div>
           </div>
         </div>
       </div>
@@ -363,7 +378,7 @@
           <p>اكتب اسم الطبيب أو العيادة أو الحالة، مثل حب الشباب أو تقويم الأسنان.</p>
           <div class="panel" role="img" aria-label="حقل البحث وفيه كلمة حب الشباب، وتحته طبيبتان">
             <div class="pv-piece pv" aria-hidden="true" style="display:grid;gap:8px">
-              <div class="pv-search"><svg><use href="#find"/></svg>حب الشباب</div>
+              <div class="pv-search">حب الشباب<i><svg><use href="#find"/></svg></i></div>
               <div class="pv-row is-on"><b>د. سارة القحطاني</b><span>استشارية جلدية · مجمع الروابي الطبي</span></div>
               <div class="pv-row is-on"><b>د. نورة الشهري</b><span>استشارية جلدية أطفال · مركز الندى الطبي</span></div>
               <div class="pv-row is-on"><b>د. فيصل العتيبي</b><span>أخصائي جلدية · عيادات النخبة</span></div>
@@ -373,27 +388,28 @@
         <article class="card card--row card--open span-4">
           <span class="step-num">2</span>
           <h3>اقرأ ملف الطبيب</h3>
-          <p>ترى نبذته وما يعالجه، ثم عيادته وحيّه وخبرته، مع مصدر المعلومات وتاريخ التحقق.</p>
-          <div class="panel" role="img" aria-label="ملف طبيبة بصورتها، وتحته الخبرة مع مصدرها وتاريخ التحقق">
+          <p>ترى صورته ونبذته وما يعالجه، ثم عيادته وحيّه وسنوات خبرته.</p>
+          <div class="panel" role="img" aria-label="بطاقة طبيبة بمكان صورتها واسمها وتخصصها وعيادتها">
             <div class="pv-piece pv" aria-hidden="true" style="display:grid;gap:8px">
-              <div class="pv-slip">
-                <span class="pv-slip__name">د. هند المطيري</span>
-                <span class="pv-slip__role">أخصائية عيون أطفال</span>
-                <span class="pv-slip__place">مركز البصيرة للعيون، حي الربيع</span>
+              <div class="pv-card">
                 <span class="pv-ava">ه</span>
+                <span class="pv-name">د. هند المطيري</span>
+                <span class="pv-role">أخصائية عيون أطفال</span>
+                <div class="pv-rule"></div>
+                <span class="pv-place">مركز البصيرة للعيون، حي الربيع</span>
+                <span class="pv-meta">7 سنوات خبرة</span>
               </div>
-              <div class="pv-slip" style="grid-template-columns:1fr"><div class="pv-fact"><small>الخبرة</small><b>7 سنوات</b><small>بيانات تجريبية للعرض فقط · تحقق 2026/10/18</small></div></div>
             </div>
           </div>
         </article>
         <article class="card card--row card--open span-4">
           <span class="step-num">3</span>
-          <h3>راسل العيادة عبر واتساب</h3>
-          <p>يفتح الزر محادثة مع العيادة ورسالة جاهزة تذكر أنك وصلت عن طريق بانيفو.</p>
-          <div class="panel" role="img" aria-label="رسالة واتساب جاهزة: السلام عليكم، وصلت إليكم عن طريق بانيفو، وأود الاستفسار عن موعد">
+          <h3>راسل العيادة أو اتصل بها</h3>
+          <p>يفتح زر واتساب محادثة مع العيادة برسالة جاهزة، ويتصل زر «اتصال» بها مباشرة.</p>
+          <div class="panel" role="img" aria-label="رسالة واتساب جاهزة: السلام عليكم، وصلت إليكم عن طريق بانيفو، وأود الاستفسار عن موعد. وتحتها زرا واتساب والاتصال">
             <div class="pv-piece pv" aria-hidden="true" style="display:grid;gap:12px">
               <div class="pv-bubble">السلام عليكم، وصلتُ إليكم عن طريق بانيفو (PANIVO)، وأودّ الاستفسار عن موعد.<small>09:41 ✓✓</small></div>
-              <div class="pv-wa"><svg><use href="#wa"/></svg>راسل العيادة عبر واتساب</div>
+              <div class="pv-acts"><div class="pv-wa"><svg><use href="#wa"/></svg>واتساب</div><div class="pv-call"><svg><use href="#call"/></svg>اتصال</div></div>
             </div>
           </div>
         </article>
@@ -406,17 +422,19 @@
       <div class="grid">
         <div class="span-5 stack-4">
           <h2 class="mo-lt__type" id="consent-h">لا ملف دون موافقة صاحبه</h2>
-          <p>نضيف الطبيب بعد موافقته، ولا نعرض صورته إلا بإذنه، ولأي شخص أن يطلب تصحيح معلومة بمراسلتنا عبر البريد الإلكتروني.</p>
-          <p><a class="link" href="/corrections">اطلب تصحيح معلومة</a></p>
+          <p>نضيف الطبيب بعد موافقته، ولا نعرض صورته إلا بإذنه، ونتحقق من معلوماته قبل نشرها.</p>
+          <p><a class="link" href="/about">من نحن وكيف نتحقق</a></p>
         </div>
-        <div class="pv-seal span-6 start-7" role="img" aria-label="رأس ملف طبيبة في بانيفو: مكان صورتها، واسمها وتخصصها، وزر مراسلة العيادة عبر واتساب">
-          <div class="pv pv-profile" aria-hidden="true">
-            <span class="pv-ava pv-ava--xl">ن</span>
-            <span class="pv-slip__name">د. نورة الشهري</span>
-            <span class="pv-slip__role">استشارية جلدية أطفال</span>
-            <span class="pv-slip__place">مركز الندى الطبي، حي النرجس</span>
-            <span class="pv-chip">ملف تجريبي</span>
-            <div class="pv-wa"><svg><use href="#wa"/></svg>راسل العيادة عبر واتساب</div>
+        <div class="pv-seal span-6 start-7" role="img" aria-label="رأس ملف طبيبة في بانيفو: مكان صورتها، واسمها وتخصصها، وزرا التواصل مع العيادة">
+          <div class="pv pv-letter" aria-hidden="true">
+            <div class="pv-letter__head">
+              <span class="pv-ava pv-ava--lg">ن</span>
+              <span class="pv-name">د. نورة الشهري</span>
+              <span class="pv-role">استشارية جلدية أطفال · مركز الندى الطبي</span>
+              <span class="pv-chip">ملف تجريبي</span>
+            </div>
+            <div class="pv-rule"></div>
+            <div class="pv-acts"><div class="pv-wa"><svg><use href="#wa"/></svg>واتساب</div><div class="pv-call"><svg><use href="#call"/></svg>اتصال</div></div>
           </div>
         </div>
       </div>
@@ -433,27 +451,24 @@
           <p>تحفظ الأطباء في المحفوظات على جهازك، دون حساب.</p>
           <p><a class="link" href="/riyadh/physio">افتح قسم العلاج الطبيعي</a></p>
         </div>
-        <div class="frame frame--split span-6 start-7" role="img" aria-label="شاشة بانيفو الرئيسية: البحث وتحته التخصصات الخمسة">
+        <div class="frame frame--split span-6 start-7" role="img" aria-label="شاشة بانيفو الرئيسية: البحث وتحته التخصصات الخمسة، ثم قسم العلاج الطبيعي">
           <div class="pv-piece pv" aria-hidden="true">
-            <div class="pv-band">
-              <div class="pv-band__h">ابحث عن طبيبك في الرياض</div>
-              <div class="pv-search"><svg><use href="#find"/></svg>ابحث باسم الطبيب أو العيادة أو الحالة</div>
-              <div class="pv-tiles">
-                <div class="pv-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-4 5.5-10 5.5-10Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg>جلدية</div>
-                <div class="pv-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 11.6 8.4 16.5 10l-4.9 1.6L10 16.5l-1.6-4.9L3.5 10l4.9-1.6L10 3.5Z"/><path d="M17.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></svg>تجميل وليزر</div>
-                <div class="pv-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>عيون</div>
-                <div class="pv-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10.4 4.6 8.6 4 7 4.3 4.6 4.8 3.8 7.6 4.6 10.5c.6 2.1 1.1 3.6 1.4 6.4.3 2.6 1 3.6 1.9 3.6 1.2 0 1.5-1.6 1.9-3.6.3-1.4.7-2.4 2.2-2.4s1.9 1 2.2 2.4c.4 2 .7 3.6 1.9 3.6.9 0 1.6-1 1.9-3.6.3-2.8.8-4.3 1.4-6.4.8-2.9 0-5.7-2.4-6.2-1.6-.3-3.4.3-5 1.9Z"/></svg>أسنان</div>
-                <div class="pv-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="4.5" r="1.8"/><path d="M7 21l3-6 3 2.5V21"/><path d="M10 15l1.5-6 3 2.5 3.5.5"/><path d="M11.5 9 8 10.5 6.5 13.5"/></svg>علاج طبيعي</div>
-              </div>
+            <div class="pv-sheet">
+              <div class="pv-sheet__h">ابحث عن طبيبك في الرياض</div>
+              <div class="pv-search">اسم الطبيب أو العيادة أو الحالة<i><svg><use href="#find"/></svg></i></div>
+              <div class="pv-chips"><span>جلدية</span><span>تجميل وليزر</span><span>عيون</span><span>أسنان</span><span>علاج طبيعي</span></div>
             </div>
-            <div class="pv-shelf">
-              <div class="pv-shelf__h">أخصائيو العلاج الطبيعي</div>
-              <div class="pv-slip">
-                <span class="pv-chip" style="justify-self:start">ملف تجريبي</span>
-                <span class="pv-slip__name">محمد القرني</span>
-                <span class="pv-slip__role">أخصائي علاج طبيعي · 10 سنوات خبرة</span>
-                <span class="pv-slip__place">مركز حركة للعلاج الطبيعي، حي الياسمين</span>
+            <div class="pv-sect">
+              <div class="pv-sect__h">العلاج الطبيعي</div>
+              <div class="pv-rule"></div>
+              <div class="pv-card">
                 <span class="pv-ava">م</span>
+                <span class="pv-name">محمد القرني</span>
+                <span class="pv-role">أخصائي علاج طبيعي</span>
+                <div class="pv-rule"></div>
+                <span class="pv-place">مركز حركة للعلاج الطبيعي، حي الياسمين</span>
+                <span class="pv-meta">10 سنوات خبرة <span class="pv-chip">ملف تجريبي</span></span>
+                <div class="pv-acts"><div class="pv-wa"><svg><use href="#wa"/></svg>واتساب</div><div class="pv-call"><svg><use href="#call"/></svg>اتصال</div></div>
               </div>
             </div>
           </div>
@@ -469,20 +484,14 @@
           <h2 id="faq-h">أسئلة شائعة</h2>
           <p class="muted">إن لم تجد جوابك، فاقرأ صفحة من نحن وكيف نتحقق.</p>
           <p><a class="link" href="/about">من نحن وكيف نتحقق</a></p>
-          <div class="panel pv-fix" role="img" aria-label="سطر في صفحة الطبيب: طلب تصحيح أو إزالة بالبريد، إن وجدت معلومة غير دقيقة في هذا الملف">
-            <div class="pv-piece pv" aria-hidden="true">
-              <div class="pv-slip" style="grid-template-columns:auto minmax(0,1fr) auto;align-items:center">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0061f3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
-                <span style="display:grid;gap:2px"><b style="font-weight:600">طلب تصحيح أو إزالة</b><span class="pv-note">راسلنا بالبريد إن وجدت معلومة غير دقيقة في هذا الملف</span></span>
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#4a5373" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>
-              </div>
-            </div>
+          <div class="panel pv-ask" role="img" aria-label="زرا التواصل في ملف كل طبيب: واتساب والاتصال">
+            <div class="pv-piece pv" aria-hidden="true"><div class="pv-acts"><div class="pv-wa"><svg><use href="#wa"/></svg>واتساب</div><div class="pv-call"><svg><use href="#call"/></svg>اتصال</div></div></div>
           </div>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>هل استخدام بانيفو مجاني؟</h3><p>نعم. البحث وقراءة الملفات ومراسلة العيادة لا تكلّفك شيئًا، ولا تحتاج إلى حساب.</p></div>
-          <div class="faq__item"><h3>هل أحجز الموعد من الموقع؟</h3><p>لا. يفتح زر واتساب محادثة مع العيادة، وتتفق معها على الموعد مباشرة.</p></div>
-          <div class="faq__item"><h3>من أين تأتي معلومات الطبيب؟</h3><p>من مصدر نذكره في ملف الطبيب، مثل الموقع الرسمي للعيادة، مع تاريخ آخر تحقق منه.</p></div>
+          <div class="faq__item"><h3>هل أحجز الموعد من الموقع؟</h3><p>لا. يفتح زر واتساب محادثة مع العيادة، أو يتصل زر «اتصال» بها، وتتفق معها على الموعد مباشرة.</p></div>
+          <div class="faq__item"><h3>من أين تأتي معلومات الطبيب؟</h3><p>من الطبيب نفسه أو من مصادر موثوقة مثل الموقع الرسمي للعيادة، ونسجّل تاريخ آخر تحقق منها.</p></div>
           <div class="faq__item"><h3>هل يعلم الطبيب أن ملفه منشور؟</h3><p>نعم. لا ننشر أي ملف دون موافقة الطبيب، ولا نعرض صورته إلا بإذنه.</p></div>
           <div class="faq__item"><h3>وجدت معلومة خاطئة، فماذا أفعل؟</h3><p>راسلنا بالبريد الإلكتروني المذكور في صفحة طلب التصحيح، فنراجع رسالتك ونحدّث الملف.</p></div>
           <div class="faq__item"><h3>هل يصلح بانيفو للحالات الطارئة؟</h3><p>لا. بانيفو دليل معلومات وليس جهة رعاية صحية. في الحالات الطارئة اتصل بالرقم 997 أو 911.</p></div>

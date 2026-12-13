@@ -56,8 +56,16 @@ async function createPostgres(url: string): Promise<Db> {
   };
 }
 
+/**
+ * The Postgres address: DATABASE_URL, or POSTGRES_URL as Vercel's Supabase integration names it
+ * (its pooled address, which works from Vercel's servers). Empty means the local database.
+ */
+export function databaseUrl(env: Record<string, string | undefined> = process.env): string | undefined {
+  return env.DATABASE_URL || env.POSTGRES_URL || undefined;
+}
+
 export function createDb(options: { url?: string; dataDir?: string } = {}): Promise<Db> {
-  const url = options.url ?? process.env.DATABASE_URL;
+  const url = options.url ?? databaseUrl();
   return url ? createPostgres(url) : createPglite(options.dataDir);
 }
 
@@ -66,7 +74,7 @@ export function createDb(options: { url?: string; dataDir?: string } = {}): Prom
  * PANIVO_SEED_DEMO=1 is set (e.g. a preview site before real doctors are added).
  */
 function shouldSeedDemo() {
-  return !process.env.DATABASE_URL || process.env.PANIVO_SEED_DEMO === "1";
+  return !databaseUrl() || process.env.PANIVO_SEED_DEMO === "1";
 }
 
 // One shared, ready-to-use connection per server process.

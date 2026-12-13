@@ -198,7 +198,7 @@ components:
 
 **Creative North Star: "The Doctor's Letterhead"**
 
-Every doctor in PANIVO is presented the way a clinic presents itself on its own referral paper: the doctor's approved photo, the name set large in ink blue, a double blue rule drawn under the head, and then the letter's sections in reading order. On the doctor's page that order is fixed: نبذة (about), then يعالج (treats), then المعلومات (facts), closed by a single line naming the source and the date it was last checked for the whole profile. The paper is white, the margins are generous, and the page says very little besides what a patient needs to choose and contact a clinic.
+Every doctor in PANIVO is presented the way a clinic presents itself on its own referral paper: the doctor's approved photo, the name set large in ink blue, a double blue rule drawn under the head, and then the letter's sections in reading order. On the doctor's page that order is fixed: نبذة (about), then يعالج (treats), then المعلومات (facts). The source and last-checked date are kept in admin, not printed on the page. The paper is white, the margins are generous, and the page says very little besides what a patient needs to choose and contact a clinic.
 
 The world is Arabic-first and right-to-left, set in one face (Readex Pro, self-hosted) at exactly five sizes, in Modern Standard Arabic. Two values carry the page, ink and white; colour is kept for its jobs. Signal Blue draws the letterhead rule, the links and selection; Letterhead Ink sets names, headings, the reversed WhatsApp plate and every primary action; Sky appears only as the focus ring. There is one ornament (the double rule) and one authored motion (that rule drawing itself under the doctor's name as the page opens). Icons appear only where they are the control. Floating controls that content scrolls beneath (the top bar, the tab bar, the contact dock, the round back, share and save buttons) are liquid glass; content is always paper. The theme is light only.
 
@@ -228,7 +228,7 @@ Ink and white do the work; the owner's three blues each hold exactly one job.
 
 ### Neutral
 - **Paper** (#ffffff): the page, every card, grouped lists, the search field and the call button.
-- **Counter Gray** (#f6f7fa): the home search sheet, the footer band, empty states, the correction note on the doctor page, treat tiles, and unavailable contact buttons.
+- **Counter Gray** (#f6f7fa): the home search sheet, the footer band, empty states, treat tiles, and unavailable contact buttons.
 - **Blue Wash** (#eef3ff) and **Pressed Wash** (#dfe9ff): the specialty label, the quiet button, the current tab in the top bar, the photo placeholder circle, the demo notice strip, the call button's hover, and the text-selection fill (Pressed Wash, with ink text).
 - **Hairline** (#e4e7ee): the ring around cards and grouped lists, row dividers, fact dividers, FAQ dividers and field borders. **Strong Hairline** (#cfd5e1): chip outlines, breadcrumb separators, row chevrons, the card ring on hover, and the scrollbar.
 - **Text** (#0e1530) for body copy, **Secondary Text** (#4a5373, 7.6:1) for roles, meta, labels and ledes, **Placeholder Text** (#666e8c, 5.0:1) for placeholders and unavailable actions.
@@ -255,7 +255,7 @@ Ink and white do the work; the owner's three blues each hold exactly one job.
 - **Headline** (700, 1.5rem, 1.4): specialty section heads, the doctor page's part titles (نبذة، يعالج، المعلومات), prose subheads, and the card photo placeholder letter. Always Letterhead Ink.
 - **Title** (700, 1.1875rem, 1.4): doctor names on cards and empty-state titles in ink; fact values on the doctor page at 600.
 - **Body** (400, 1rem, 1.75): everything else. The doctor's bio and FAQ answers open to 1.9, long legal prose to 1.95, held to the 36rem measure. FAQ questions and footer column heads use body size at 600/700.
-- **Label** (500, 0.875rem, 1.6): meta lines, labels, fact names, the source line, breadcrumbs, tab bar names, «عرض الكل», example searches, the footer.
+- **Label** (500, 0.875rem, 1.6): meta lines, labels, fact names, breadcrumbs, tab bar names, «عرض الكل», example searches, the footer.
 
 ### Named Rules
 **The Five Sizes Rule.** Only these five sizes exist (0.875, 1, 1.1875, 1.5, 2rem). A new element takes one of them; there is no sixth size and no fluid type.
@@ -296,7 +296,7 @@ The only true layer above content is liquid glass: translucent white (66%) with 
 
 ## Shapes
 
-Soft, generous corners, scaled to the size of the thing: cards, grouped lists, empty states, the correction note and the contact dock at 22px; the search field at 18px; buttons, contact buttons and fields at 14px; the search button and treat tiles at 12px. Chips, labels, tabs and the tab bar are full pills. Photos, the placeholder letter circle and the round floating buttons are true circles. Borders are drawn as inset rings or 1px hairlines, never heavy strokes; the call button's outline is the heaviest at 1.5px of ink. The letterhead rule is the one straight, square-ended mark in the system and is never rounded.
+Soft, generous corners, scaled to the size of the thing: cards, grouped lists, empty states and the contact dock at 22px; the search field at 18px; buttons, contact buttons and fields at 14px; the search button and treat tiles at 12px. Chips, labels, tabs and the tab bar are full pills. Photos, the placeholder letter circle and the round floating buttons are true circles. Borders are drawn as inset rings or 1px hairlines, never heavy strokes; the call button's outline is the heaviest at 1.5px of ink. The letterhead rule is the one straight, square-ended mark in the system and is never rounded.
 
 ## Components
 
@@ -345,8 +345,6 @@ Two parallel strokes of Signal Blue: 4px above, 1px below, 6px apart (11px in al
 - **Detail bar:** sticky below the top bar, holding three round 3rem glass buttons: back to the specialty at the start; share and save at the end.
 - **Letterhead:** centred: the 8rem round photo (or the placeholder letter), the name in Display ink, the role and clinic in Secondary Text, then the specialty and demo labels; the rule follows 2rem below.
 - **Parts:** نبذة (body at 1.9 line height), يعالج (or يساعد في for physiotherapists) as soft Counter Gray tiles with a hairline ring at 12px, then المعلومات as a definition list of clinic, district (with a map link), experience and languages: names in Label size, values in Title size at 600, hairline-divided.
-- **Source line:** one Label-size line in Secondary Text after the facts, naming the source and the last-checked date for the whole profile.
-- **Correction note:** a Counter Gray panel at 22px corners with an email-correction link and one muted line.
 - **Contact dock:** a floating glass panel (at most 32rem wide, 22px corners, 0.625rem padding) holding only the WhatsApp and call buttons.
 
 ### Photo
@@ -368,7 +366,7 @@ One shared curve (ease-out, cubic-bezier(0.16, 1, 0.3, 1)) and one press duratio
 - **Do** put the double rule (4px + 6px + 1px, Signal Blue) under every page title, section head, card head and the doctor's letterhead, and nowhere else.
 - **Do** set every name and heading in bold Letterhead Ink, at one of the five sizes.
 - **Do** keep WhatsApp (the ink plate) and call (the ink outline) together and side by side, WhatsApp first.
-- **Do** keep the doctor page in the order photo and name, rule, نبذة, يعالج, المعلومات, then one source and last-checked line for the whole profile, at the 36rem measure.
+- **Do** keep the doctor page in the order photo and name, rule, نبذة, يعالج, المعلومات, at the 36rem measure, with nothing after the facts but the contact dock.
 - **Do** show doctors as whole cards: two stacked per specialty on a phone home, every card stacked on a phone list, an auto-fill grid from 48rem.
 - **Do** use liquid glass, with its solid paper fallback, for the top bar, the tab bar, the contact dock and the round floating buttons.
 - **Do** give every interactive element the 3px Focus Sky outline, and the whole card when its link is focused.
@@ -384,7 +382,7 @@ One shared curve (ease-out, cubic-bezier(0.16, 1, 0.3, 1)) and one press duratio
 - **Don't** cut a card at the screen edge or turn a specialty into a sideways-scrolling shelf.
 - **Don't** add a second ornament or a second entrance animation.
 - **Don't** add a dark theme; the system is light only until the owner decides otherwise.
-- **Don't** add a verification badge or stamp; trust is shown as plain facts with their source.
+- **Don't** add a verification badge or stamp; trust comes from consent recorded in admin and a clean, factual page.
 - **Don't** recolour, stretch, shadow or add gradients to the logo, and don't use gradients anywhere else.
 - **Don't** show a doctor's photo the doctor did not approve, or any stock portrait.
 - **Don't** take values from the static intro page (`public/intro/index.html`); it is outside this system.

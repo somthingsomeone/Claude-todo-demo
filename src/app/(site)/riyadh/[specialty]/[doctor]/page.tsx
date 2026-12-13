@@ -10,7 +10,7 @@ import { DoctorPhoto } from "@/components/DoctorPhoto";
 import { ContactButtons } from "@/components/ContactButtons";
 import { getDb } from "@/lib/db/client";
 import { getPublicDoctor } from "@/lib/data/doctors";
-import { displayName, formatDate, doctorPath, specialtyName, specialtyPath } from "@/lib/doctors";
+import { displayName, doctorPath, specialtyName, specialtyPath } from "@/lib/doctors";
 import { doctorBreadcrumb, doctorDescription, doctorJsonLd, pageMetadata } from "@/lib/seo";
 import { SPECIALTY_PAGES } from "@/lib/specialty-content";
 
@@ -38,7 +38,6 @@ export default async function DoctorPage(props: PageProps<"/riyadh/[specialty]/[
   if (d.specialty !== specialty) permanentRedirect(doctorPath(d));
 
   const mapUrl = d.mapUrl;
-  const src = `المصدر: ${d.source} · آخر تحقق ${formatDate(d.checkedAt)}`;
   const page = SPECIALTY_PAGES[d.specialty];
 
   return (
@@ -128,16 +127,7 @@ export default async function DoctorPage(props: PageProps<"/riyadh/[specialty]/[
             </div>
           )}
         </dl>
-        {/* one source for the whole profile: every fact above comes from it */}
-        <span className="src">{src}</span>
       </section>
-
-      <p className="fix">
-        <Link href={`/corrections?profile=${d.slug}`} className="link">
-          طلب تصحيح أو إزالة
-        </Link>
-        <small>إن وجدت معلومة غير دقيقة في هذا الملف فراسلنا بالبريد.</small>
-      </p>
 
       <div className="dock glass">
         <ContactButtons doctor={d} long />

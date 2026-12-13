@@ -165,3 +165,12 @@ describe("contact email (corrections go by email)", () => {
     expect(contactEmail({ CONTACT_EMAIL: " hello@panivo.sa " })).toBe("hello@panivo.sa");
   });
 });
+
+describe("database address", () => {
+  it("reads DATABASE_URL, else Vercel's POSTGRES_URL, else uses the local database", async () => {
+    const { databaseUrl } = await import("@/lib/db/client");
+    expect(databaseUrl({})).toBeUndefined();
+    expect(databaseUrl({ POSTGRES_URL: "postgres://pooled" })).toBe("postgres://pooled");
+    expect(databaseUrl({ DATABASE_URL: "postgres://a", POSTGRES_URL: "postgres://b" })).toBe("postgres://a");
+  });
+});

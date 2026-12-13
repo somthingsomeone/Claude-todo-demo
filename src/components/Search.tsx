@@ -68,10 +68,6 @@ export function SearchSheet() {
           <h1 id="sheet-title" className="sheet__title">
             ابحث عن طبيبك في الرياض
           </h1>
-          <p className="sheet__lede">
-            أطباء سعوديون يُدرَجون بموافقتهم، وتتواصل مع العيادة مباشرة عبر
-            واتساب أو الاتصال.
-          </p>
           <SearchField />
           <p className="try">
             <span className="try__label">جرّب:</span>

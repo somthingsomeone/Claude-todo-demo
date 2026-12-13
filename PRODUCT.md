@@ -17,7 +17,7 @@ PANIVO (بانيفو) is a mobile-first directory of **Saudi** doctors and physi
 
 ## Positioning
 
-- Every published profile has the doctor's consent, a source for each fact, and a last-checked date. Because every profile is consented, no «موثّق» badge is shown: the doctor's photo (with approval) leads each profile.
+- Every published profile has the doctor's consent, a source and a last-checked date, recorded in admin. The public page shows neither a «موثّق» badge nor the source line (owner, 2026-12-13): the doctor's photo (with approval) leads each profile. Correction requests stay reachable from the footer and Settings, not on the doctor page.
 - Placement is never sold and there are no paid ads for doctors.
 - Contact goes straight from the patient to the clinic.
 
@@ -56,7 +56,7 @@ PANIVO (بانيفو) is a mobile-first directory of **Saudi** doctors and physi
 ## Product Principles
 
 1. Contacting the clinic is the one action that matters; everything leads to the WhatsApp button.
-2. Trust is shown, not claimed: consent, source and last-checked date sit next to the facts.
+2. Trust is earned quietly: every profile is consented and sourced in admin; the page stays clean (photo, bio, treats, facts).
 3. Never fake: no invented doctors, reviews, photos or rankings presented as real.
 4. Few words: patients scan, they don't read.
 

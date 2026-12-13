@@ -424,7 +424,7 @@
       "label": {
         "displayName": "Label",
         "cssVar": "--fs-s",
-        "purpose": "Meta, labels, fact names, the source line, breadcrumbs, tab names, footer."
+        "purpose": "Meta, labels, fact names, breadcrumbs, tab names, footer."
       }
     },
     "shadows": [
@@ -587,7 +587,7 @@
   ],
   "narrative": {
     "northStar": "The Doctor's Letterhead",
-    "overview": "Every doctor in PANIVO is presented the way a clinic presents itself on its own referral paper: the doctor's approved photo, the name set large in ink blue, a double blue rule drawn under the head, and then the letter's sections in reading order. On the doctor's page that order is fixed: نبذة (about), then يعالج (treats), then المعلومات (facts), closed by a single line naming the source and the date it was last checked for the whole profile. The paper is white, the margins are generous, and the page says very little besides what a patient needs to choose and contact a clinic.\n\nThe world is Arabic-first and right-to-left, set in one face (Readex Pro, self-hosted) at exactly five sizes, in Modern Standard Arabic. Two values carry the page, ink and white; colour is kept for its jobs. Signal Blue draws the letterhead rule, the links and selection; Letterhead Ink sets names, headings, the reversed WhatsApp plate and every primary action; Sky appears only as the focus ring. There is one ornament (the double rule) and one authored motion (that rule drawing itself under the doctor's name as the page opens). Icons appear only where they are the control. Floating controls that content scrolls beneath (the top bar, the tab bar, the contact dock, the round back, share and save buttons) are liquid glass; content is always paper. The theme is light only.\n\nThe category default this world refuses is the cramped stack of doctor cards with icon rows, small text and star ratings, and the retail-app shelf that cuts cards at the screen edge. Here no card is cut, no rating or rank is shown, no portrait appears that the doctor did not approve, and placement is never explained or decorated. The separate static intro page (`public/intro/index.html`) was built with a different kit and is outside this system; do not take values from it.",
+    "overview": "Every doctor in PANIVO is presented the way a clinic presents itself on its own referral paper: the doctor's approved photo, the name set large in ink blue, a double blue rule drawn under the head, and then the letter's sections in reading order. On the doctor's page that order is fixed: نبذة (about), then يعالج (treats), then المعلومات (facts). The source and last-checked date are kept in admin, not printed on the page. The paper is white, the margins are generous, and the page says very little besides what a patient needs to choose and contact a clinic.\n\nThe world is Arabic-first and right-to-left, set in one face (Readex Pro, self-hosted) at exactly five sizes, in Modern Standard Arabic. Two values carry the page, ink and white; colour is kept for its jobs. Signal Blue draws the letterhead rule, the links and selection; Letterhead Ink sets names, headings, the reversed WhatsApp plate and every primary action; Sky appears only as the focus ring. There is one ornament (the double rule) and one authored motion (that rule drawing itself under the doctor's name as the page opens). Icons appear only where they are the control. Floating controls that content scrolls beneath (the top bar, the tab bar, the contact dock, the round back, share and save buttons) are liquid glass; content is always paper. The theme is light only.\n\nThe category default this world refuses is the cramped stack of doctor cards with icon rows, small text and star ratings, and the retail-app shelf that cuts cards at the screen edge. Here no card is cut, no rating or rank is shown, no portrait appears that the doctor did not approve, and placement is never explained or decorated. The separate static intro page (`public/intro/index.html`) was built with a different kit and is outside this system; do not take values from it.",
     "keyCharacteristics": [
       "White paper (#ffffff) and the lightest cool gray as the only grounds.",
       "Names and headings in Letterhead Ink, bold, on a five-size fixed scale.",
@@ -659,7 +659,7 @@
       "**Do** put the double rule (4px + 6px + 1px, Signal Blue) under every page title, section head, card head and the doctor's letterhead, and nowhere else.",
       "**Do** set every name and heading in bold Letterhead Ink, at one of the five sizes.",
       "**Do** keep WhatsApp (the ink plate) and call (the ink outline) together and side by side, WhatsApp first.",
-      "**Do** keep the doctor page in the order photo and name, rule, نبذة, يعالج, المعلومات, then one source and last-checked line for the whole profile, at the 36rem measure.",
+      "**Do** keep the doctor page in the order photo and name, rule, نبذة, يعالج, المعلومات, at the 36rem measure, with nothing after the facts but the contact dock.",
       "**Do** show doctors as whole cards: two stacked per specialty on a phone home, every card stacked on a phone list, an auto-fill grid from 48rem.",
       "**Do** use liquid glass, with its solid paper fallback, for the top bar, the tab bar, the contact dock and the round floating buttons.",
       "**Do** give every interactive element the 3px Focus Sky outline, and the whole card when its link is focused.",
@@ -675,7 +675,7 @@
       "**Don't** cut a card at the screen edge or turn a specialty into a sideways-scrolling shelf.",
       "**Don't** add a second ornament or a second entrance animation.",
       "**Don't** add a dark theme; the system is light only until the owner decides otherwise.",
-      "**Don't** add a verification badge or stamp; trust is shown as plain facts with their source.",
+      "**Don't** add a verification badge or stamp; trust comes from consent recorded in admin and a clean, factual page.",
       "**Don't** recolour, stretch, shadow or add gradients to the logo, and don't use gradients anywhere else.",
       "**Don't** show a doctor's photo the doctor did not approve, or any stock portrait.",
       "**Don't** take values from the static intro page (`public/intro/index.html`); it is outside this system."

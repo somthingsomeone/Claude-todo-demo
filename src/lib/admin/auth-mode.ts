@@ -10,7 +10,7 @@ export type AuthMode = "supabase" | "dev" | "disabled";
  */
 export function resolveAuthMode(env: Record<string, string | undefined>): AuthMode {
   if (env.NEXT_PUBLIC_SUPABASE_URL && env.NEXT_PUBLIC_SUPABASE_ANON_KEY && env.SUPABASE_SERVICE_ROLE_KEY) return "supabase";
-  const realEnvironment = !!(env.DATABASE_URL || env.VERCEL || env.VERCEL_ENV || env.NEXT_PUBLIC_SUPABASE_URL);
+  const realEnvironment = !!(env.DATABASE_URL || env.POSTGRES_URL || env.VERCEL || env.VERCEL_ENV || env.NEXT_PUBLIC_SUPABASE_URL);
   if (env.ADMIN_DEV_LOGIN === "1" && !realEnvironment) return "dev";
   return "disabled";
 }
