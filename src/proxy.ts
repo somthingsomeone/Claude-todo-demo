@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { resolveAuthMode } from "@/lib/admin/auth-mode";
+import { resolveAuthMode, supabaseKeys } from "@/lib/admin/auth-mode";
 
 const PUBLIC_ADMIN_PATHS = ["/admin/login", "/admin/auth/callback"];
 
@@ -17,7 +17,7 @@ export async function proxy(request: NextRequest) {
   const mode = resolveAuthMode(process.env);
 
   if (mode === "supabase") {
-    const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    const supabase = createServerClient(supabaseKeys().url, supabaseKeys().anonKey, {
       cookies: {
         getAll: () => request.cookies.getAll(),
         setAll: (list) => {

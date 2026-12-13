@@ -42,8 +42,19 @@ async function createPglite(dataDir?: string): Promise<Db> {
   };
 }
 
-async function createPostgres(url: string): Promise<Db> {
+/**
+ * Drops the query string (e.g. Vercel's `?sslmode=require&supa=base-pooler.x`): postgres.js would send
+ * unknown keys to the server as session settings and the server refuses them. TLS is set below instead.
+ */
+export function cleanPostgresUrl(url: string): string {
+  const u = new URL(url);
+  u.search = "";
+  return u.toString();
+}
+
+async function createPostgres(rawUrl: string): Promise<Db> {
   const { default: postgres } = await import("postgres");
+  const url = cleanPostgresUrl(rawUrl);
   const sql = postgres(url, { max: 5, prepare: false, ssl: url.includes("localhost") ? false : "require" });
   return {
     async query<T>(text: string, params: unknown[] = []) {

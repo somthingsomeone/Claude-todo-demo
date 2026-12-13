@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { getDb } from "../db/client";
 import { resolveAdminByEmail } from "./admins";
-import { resolveAuthMode } from "./auth-mode";
+import { resolveAuthMode, supabaseKeys } from "./auth-mode";
 import type { Actor } from "./core";
 
 export const authMode = () => resolveAuthMode(process.env);
@@ -13,7 +13,7 @@ const DEV_COOKIE = "dev_admin_id";
 
 export async function supabaseServerClient() {
   const store = await cookies();
-  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+  return createServerClient(supabaseKeys().url, supabaseKeys().anonKey, {
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list) => {

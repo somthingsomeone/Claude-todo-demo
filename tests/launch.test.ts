@@ -174,3 +174,26 @@ describe("database address", () => {
     expect(databaseUrl({ DATABASE_URL: "postgres://a", POSTGRES_URL: "postgres://b" })).toBe("postgres://a");
   });
 });
+
+describe("Vercel's Supabase address", () => {
+  it("drops the query string that postgres.js would send to the server", async () => {
+    const { cleanPostgresUrl } = await import("@/lib/db/client");
+    expect(
+      cleanPostgresUrl("postgres://postgres.abc:p%40ss@aws-0-eu-central-1.pooler.supabase.com:6543/postgres?sslmode=require&supa=base-pooler.x"),
+    ).toBe("postgres://postgres.abc:p%40ss@aws-0-eu-central-1.pooler.supabase.com:6543/postgres");
+  });
+  it("turns on RLS for the migrations table too", async () => {
+    const db = await freshDb();
+    const [row] = await db.query<{ on: boolean }>(`select relrowsecurity as on from pg_class where relname = '_migrations'`);
+    expect(row.on).toBe(true);
+  });
+});
+
+describe("Supabase key names", () => {
+  it("accepts the classic and the newer names", async () => {
+    const { resolveAuthMode } = await import("@/lib/admin/auth-mode");
+    expect(resolveAuthMode({ NEXT_PUBLIC_SUPABASE_URL: "u", NEXT_PUBLIC_SUPABASE_ANON_KEY: "a", SUPABASE_SERVICE_ROLE_KEY: "s" })).toBe("supabase");
+    expect(resolveAuthMode({ NEXT_PUBLIC_SUPABASE_URL: "u", NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "a", SUPABASE_SECRET_KEY: "s" })).toBe("supabase");
+    expect(resolveAuthMode({ NEXT_PUBLIC_SUPABASE_URL: "u", NEXT_PUBLIC_SUPABASE_ANON_KEY: "a", VERCEL: "1" })).toBe("disabled");
+  });
+});

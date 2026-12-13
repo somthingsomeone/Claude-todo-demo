@@ -239,6 +239,13 @@ const MIGRATIONS: [name: string, sql: string][] = [
       check (phone = '' or phone ~ '^(9665[0-9]{8}|9661[0-9]{8}|9200[0-9]{5})$');
   `,
   ],
+  [
+    "0007_rls_on_migrations_table",
+    /* sql */ `
+    -- RLS on every table, the bookkeeping table included (it was already closed to anon/authenticated).
+    alter table _migrations enable row level security;
+  `,
+  ],
 ];
 
 export async function migrate(db: Db) {

@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import { supabaseKeys } from "./auth-mode";
 
 /**
  * Supabase client with the service role key. SERVER ONLY — this key bypasses every
@@ -7,7 +8,7 @@ import { createClient } from "@supabase/supabase-js";
  * makes the build fail if a client component ever imports this file).
  */
 function adminClient() {
-  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+  return createClient(supabaseKeys().url, supabaseKeys().serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }
