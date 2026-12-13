@@ -45,7 +45,7 @@ export default async function HomePage() {
                 title={SPECIALTY_PAGES[s].shelf}
                 more={{ href: specialtyPath(s), label: `عرض الكل (${list.length})` }}
               >
-                {list.slice(0, 10).map((d) => (
+                {list.slice(0, 3).map((d) => (
                   <DoctorCard key={d.slug} doctor={d} />
                 ))}
               </Shelf>

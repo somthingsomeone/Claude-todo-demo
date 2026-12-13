@@ -66,7 +66,7 @@ export function SearchSheet() {
       <div className="wrap">
         <div className="sheet__inner">
           <h1 id="sheet-title" className="sheet__title">
-            ابحث عن <em>طبيبك</em> في الرياض
+            ابحث عن طبيبك في الرياض
           </h1>
           <p className="sheet__lede">
             أطباء سعوديون يُدرَجون بموافقتهم، وتتواصل مع العيادة مباشرة عبر
