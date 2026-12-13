@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** A titled section over the letterhead rule: a swipeable row of whole cards on a phone, a grid on wider screens. */
+/** A titled section over the letterhead rule: whole cards stacked on a phone (two shown), a grid on wider screens. */
 export function Shelf({ id, title, more, children }: { id: string; title: string; more?: { href: string; label: string }; children: ReactNode }) {
   return (
     <section className="sect" aria-labelledby={id}>

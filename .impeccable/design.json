@@ -1,1089 +1,684 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-17T11:13:23+00:00",
+  "generatedAt": "2026-12-13T09:28:14Z",
   "title": "Design System: PANIVO (بانيفو)",
   "extensions": {
     "colorMeta": {
       "blue": {
         "role": "primary",
-        "displayName": "Clinic Signal Blue",
+        "displayName": "Signal Blue",
         "canonical": "#0061f3",
         "oklch": "oklch(54.4% 0.232 260.8)",
-        "theme": "both",
         "cssVar": "--blue",
-        "purpose": "Owns whole regions in both themes: the search band, primary button, search submit, badges, chart bars; caret, focus border and checkbox accent.",
+        "purpose": "The letterhead double rule, the saved heart, the caret and checkbox accent. A drawing colour, not a word colour.",
         "tonalRamp": [
-          "#000827",
-          "#001f5b",
-          "#003996",
-          "#0054d6",
-          "#2d79ff",
-          "#6fa4ff",
-          "#abcaff",
-          "#e6efff"
-        ]
-      },
-      "blue-press": {
-        "role": "primary",
-        "displayName": "Pressed Blue",
-        "canonical": "#0052cc",
-        "oklch": "oklch(48.0% 0.201 260.5)",
-        "theme": "both",
-        "cssVar": "--blue-press",
-        "purpose": "Hover and press of every blue fill, in both themes.",
-        "tonalRamp": [
-          "#000826",
-          "#001f5a",
-          "#003994",
-          "#1458c9",
-          "#397cf0",
-          "#6fa4ff",
-          "#abcaff",
-          "#e6efff"
+          "#000e32",
+          "#012361",
+          "#003b9c",
+          "#0156d9",
+          "#357eff",
+          "#79aaff",
+          "#b8d2fe",
+          "#ebf2fe"
         ]
       },
       "blue-text": {
         "role": "primary",
-        "displayName": "Blue Text",
+        "displayName": "Link Blue",
         "canonical": "#0052cc",
         "oklch": "oklch(48.0% 0.201 260.5)",
-        "theme": "light",
         "cssVar": "--blue-text",
-        "purpose": "Every blue word and line icon on light grounds (6.02:1 on Blue Wash).",
+        "purpose": "Every blue word: links, «عرض الكل», breadcrumbs, the specialty label, the placeholder letter. 6.0:1 on white.",
         "tonalRamp": [
-          "#000826",
-          "#001f5a",
-          "#003994",
-          "#1458c9",
-          "#397cf0",
-          "#6fa4ff",
-          "#abcaff",
-          "#e6efff"
+          "#000e32",
+          "#002361",
+          "#003c9a",
+          "#155acc",
+          "#3f81f3",
+          "#79abff",
+          "#b8d2fe",
+          "#ebf2fe"
         ]
       },
       "sky": {
-        "role": "tertiary",
+        "role": "secondary",
         "displayName": "Focus Sky",
         "canonical": "#14b4ff",
         "oklch": "oklch(73.1% 0.159 237.9)",
-        "theme": "both",
         "cssVar": "--sky",
-        "purpose": "Focus rings and selection only, in both themes. White on it fails (2.33:1).",
+        "purpose": "The 3px focus outline only.",
         "tonalRamp": [
-          "#000d18",
-          "#00283e",
-          "#004769",
-          "#006997",
-          "#008cc9",
-          "#4bb0eb",
-          "#8ed2ff",
-          "#def2ff"
+          "#001421",
+          "#002c44",
+          "#034a6d",
+          "#056b9a",
+          "#0990cd",
+          "#55b5ef",
+          "#a0d9ff",
+          "#e6f4fe"
         ]
       },
       "ink": {
-        "role": "secondary",
-        "displayName": "Outline Ink",
+        "role": "primary",
+        "displayName": "Letterhead Ink",
         "canonical": "#001a89",
         "oklch": "oklch(31.0% 0.180 264.0)",
-        "theme": "light",
         "cssVar": "--ink",
-        "purpose": "Outline and text of demo markers, demo notice text, selection text (light).",
+        "purpose": "Names, titles, section and part heads, the current chip, the search button and primary buttons.",
         "tonalRamp": [
-          "#000232",
-          "#051c5e",
-          "#183a8d",
-          "#2e59bf",
-          "#4d7ce6",
-          "#76a2ff",
-          "#aec9ff",
-          "#e6efff"
+          "#00083d",
+          "#072064",
+          "#1a3d92",
+          "#2f5bc2",
+          "#5280e9",
+          "#80a9fe",
+          "#bad1ff",
+          "#ecf2fe"
         ]
       },
       "plate": {
-        "role": "secondary",
-        "displayName": "WhatsApp Plate",
+        "role": "primary",
+        "displayName": "Ink Plate",
         "canonical": "#001a89",
         "oklch": "oklch(31.0% 0.180 264.0)",
-        "theme": "light",
         "cssVar": "--plate",
-        "purpose": "The one reversed plate per screen: the doctor page's WhatsApp contact bar (white on it 13.92:1).",
+        "purpose": "The reversed WhatsApp plate; same value as ink, kept separate so the contact action can be tuned alone.",
         "tonalRamp": [
-          "#000232",
-          "#051c5e",
-          "#183a8d",
-          "#2e59bf",
-          "#4d7ce6",
-          "#76a2ff",
-          "#aec9ff",
-          "#e6efff"
+          "#00083d",
+          "#072064",
+          "#1a3d92",
+          "#2f5bc2",
+          "#5280e9",
+          "#80a9fe",
+          "#bad1ff",
+          "#ecf2fe"
         ]
       },
-      "on-blue": {
+      "plate-press": {
+        "role": "primary",
+        "displayName": "Pressed Ink",
+        "canonical": "#00137a",
+        "oklch": "oklch(28.1% 0.169 264.1)",
+        "cssVar": "--plate-press",
+        "purpose": "Hover of every ink fill (primary button, WhatsApp, search button).",
+        "tonalRamp": [
+          "#01093a",
+          "#0a2260",
+          "#1e3e8d",
+          "#335cbc",
+          "#5681e2",
+          "#81a9fd",
+          "#bbd1fe",
+          "#ecf2fe"
+        ]
+      },
+      "paper": {
         "role": "neutral",
-        "displayName": "On-Blue White",
+        "displayName": "Paper",
         "canonical": "#ffffff",
         "oklch": "oklch(100.0% 0.000 89.9)",
-        "theme": "both",
-        "purpose": "Literal #fff for text and icons on Clinic Signal Blue and on the plate; constant across themes (not a custom property).",
+        "cssVar": "--paper",
+        "purpose": "The page, cards, grouped lists, the search field, the call button.",
         "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#121212",
+          "#292929",
+          "#454545",
+          "#636363",
+          "#868686",
+          "#ababab",
+          "#d1d1d1",
+          "#f2f2f2"
         ]
       },
       "ground": {
         "role": "neutral",
         "displayName": "Counter Gray",
-        "canonical": "#f2f3f6",
-        "oklch": "oklch(96.4% 0.004 271.4)",
-        "theme": "light",
+        "canonical": "#f6f7fa",
+        "oklch": "oklch(97.6% 0.004 271.4)",
         "cssVar": "--ground",
-        "purpose": "Page ground the slips lie on; chips, unavailable stub, row hover.",
+        "purpose": "The search sheet, footer band, empty states, correction note, treat tiles, unavailable buttons.",
         "tonalRamp": [
-          "#0a0b0d",
-          "#242527",
-          "#414244",
-          "#606164",
-          "#818285",
-          "#a4a5a8",
-          "#c8c9cc",
-          "#edeef1"
-        ]
-      },
-      "slip": {
-        "role": "neutral",
-        "displayName": "Slip White",
-        "canonical": "#ffffff",
-        "oklch": "oklch(100.0% 0.000 89.9)",
-        "theme": "light",
-        "cssVar": "--slip",
-        "purpose": "Slips, groups, top bar, tab bar, tiles, search field, segmented track.",
-        "tonalRamp": [
-          "#0b0b0b",
-          "#252525",
-          "#424242",
-          "#616161",
-          "#828282",
-          "#a5a5a5",
-          "#c9c9c9",
-          "#eeeeee"
+          "#111213",
+          "#28292a",
+          "#444547",
+          "#626365",
+          "#858688",
+          "#aaabad",
+          "#d0d1d3",
+          "#f1f2f3"
         ]
       },
       "wash": {
         "role": "neutral",
         "displayName": "Blue Wash",
-        "canonical": "#eaf1ff",
-        "oklch": "oklch(95.7% 0.020 264.5)",
-        "theme": "light",
+        "canonical": "#eef3ff",
+        "oklch": "oklch(96.4% 0.017 267.8)",
         "cssVar": "--wash",
-        "purpose": "Tinted fill for labels, active tabs and segments, quiet buttons, the stub WhatsApp action, row icons, the empty photo circle, the demo notice.",
+        "purpose": "Specialty label, quiet button, current top-bar tab, photo placeholder, demo notice, call hover.",
         "tonalRamp": [
-          "#090b10",
-          "#22252c",
-          "#3e424b",
-          "#5c616c",
-          "#7d828e",
-          "#a0a5b0",
-          "#c5c9d2",
-          "#ebeff6"
+          "#101216",
+          "#26292f",
+          "#42454d",
+          "#5f636d",
+          "#828690",
+          "#a7abb3",
+          "#ced1d8",
+          "#eff2f8"
         ]
       },
       "wash-press": {
         "role": "neutral",
-        "displayName": "Wash Press",
-        "canonical": "#dce8ff",
-        "oklch": "oklch(92.9% 0.034 263.6)",
-        "theme": "light",
+        "displayName": "Pressed Wash",
+        "canonical": "#dfe9ff",
+        "oklch": "oklch(93.3% 0.032 266.2)",
         "cssVar": "--wash-press",
-        "purpose": "Quiet-button hover.",
+        "purpose": "Quiet button hover and the text-selection fill.",
         "tonalRamp": [
-          "#070b13",
-          "#1f2530",
-          "#3b4251",
-          "#586174",
-          "#798396",
-          "#9ca5b7",
-          "#c2c9d8",
-          "#e8effb"
+          "#0e111a",
+          "#242934",
+          "#3f4553",
+          "#5b6375",
+          "#7e8698",
+          "#a4abbb",
+          "#cbd1df",
+          "#edf2fd"
         ]
       },
       "line": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "#e3e6ee",
-        "oklch": "oklch(92.5% 0.011 269.5)",
-        "theme": "light",
+        "canonical": "#e4e7ee",
+        "oklch": "oklch(92.8% 0.010 267.4)",
         "cssVar": "--line",
-        "purpose": "1px dividers, field borders, top bar and tab bar edges.",
+        "purpose": "Card and list rings, row, fact and FAQ dividers, field borders.",
         "tonalRamp": [
-          "#0a0b0e",
-          "#232529",
-          "#404247",
-          "#5f6167",
-          "#808289",
-          "#a3a5ab",
-          "#c7c9ce",
-          "#edeef3"
+          "#101214",
+          "#27292c",
+          "#434549",
+          "#616369",
+          "#84868c",
+          "#a8abb0",
+          "#cfd1d5",
+          "#f0f2f5"
         ]
       },
-      "tear": {
+      "line-strong": {
         "role": "neutral",
-        "displayName": "Tear-Line Gray",
-        "canonical": "#c9cedb",
-        "oklch": "oklch(85.1% 0.019 269.1)",
-        "theme": "light",
-        "cssVar": "--tear",
-        "purpose": "The 1.5px dashed tear line on slips; thin shelf scrollbar from 48rem.",
+        "displayName": "Strong Hairline",
+        "canonical": "#cfd5e1",
+        "oklch": "oklch(87.2% 0.018 264.5)",
+        "cssVar": "--line-strong",
+        "purpose": "Chip outlines, breadcrumb separators, chevrons, the card ring on hover, the scrollbar.",
         "tonalRamp": [
-          "#090b0f",
-          "#22252b",
-          "#3f424a",
-          "#5d616c",
-          "#7e828d",
-          "#a1a5af",
-          "#c6c9d2",
-          "#eceef5"
+          "#0f1216",
+          "#26292f",
+          "#41454d",
+          "#5e636d",
+          "#818690",
+          "#a6abb4",
+          "#cdd1d9",
+          "#eff2f8"
         ]
       },
       "text": {
         "role": "neutral",
-        "displayName": "Night Text",
+        "displayName": "Text",
         "canonical": "#0e1530",
         "oklch": "oklch(20.6% 0.054 270.1)",
-        "theme": "light",
         "cssVar": "--text",
-        "purpose": "Primary text.",
+        "purpose": "Body copy.",
         "tonalRamp": [
-          "#070a17",
-          "#1e2437",
-          "#394159",
-          "#56607f",
-          "#7681a2",
-          "#9aa4c1",
-          "#c0c9e1",
-          "#e8eeff"
+          "#0c111f",
+          "#22283b",
+          "#3c445d",
+          "#586281",
+          "#7a85a5",
+          "#a0aac6",
+          "#c8d0e8",
+          "#edf2fe"
         ]
       },
       "text-2": {
         "role": "neutral",
-        "displayName": "Slate Meta",
+        "displayName": "Secondary Text",
         "canonical": "#4a5373",
         "oklch": "oklch(44.8% 0.054 272.0)",
-        "theme": "light",
         "cssVar": "--text-2",
-        "purpose": "Secondary text: roles, addresses, cell labels, sources, inactive tabs, search placeholder.",
+        "purpose": "Roles, meta, labels, ledes, fact names, the source line. 7.6:1 on white.",
         "tonalRamp": [
-          "#070a17",
-          "#1f2437",
-          "#3a4159",
-          "#57607e",
-          "#7781a1",
-          "#9ba4c1",
-          "#c1c8e1",
-          "#e9eeff"
+          "#0d111f",
+          "#22283b",
+          "#3d445d",
+          "#596281",
+          "#7b85a5",
+          "#a1aac6",
+          "#c9d0e8",
+          "#edf1fe"
         ]
       },
       "text-3": {
         "role": "neutral",
-        "displayName": "Placeholder Gray",
+        "displayName": "Placeholder Text",
         "canonical": "#666e8c",
         "oklch": "oklch(54.3% 0.048 273.1)",
-        "theme": "light",
         "cssVar": "--text-3",
-        "purpose": "Form-field placeholders only.",
+        "purpose": "Placeholders and unavailable actions. 5.0:1 on white.",
         "tonalRamp": [
-          "#080a16",
-          "#202435",
-          "#3b4157",
-          "#59607b",
-          "#79819e",
-          "#9da4be",
-          "#c2c8df",
-          "#e9eeff"
+          "#0e111e",
+          "#232839",
+          "#3e445a",
+          "#5a627d",
+          "#7d85a1",
+          "#a3aac3",
+          "#cad0e6",
+          "#edf1ff"
         ]
       },
       "danger": {
-        "role": "status",
+        "role": "neutral",
         "displayName": "Danger",
         "canonical": "#b4232f",
         "oklch": "oklch(50.3% 0.180 22.9)",
-        "theme": "light",
         "cssVar": "--danger",
-        "purpose": "Errors and destructive actions (admin).",
+        "purpose": "Form errors and destructive rows (forms and admin).",
         "tonalRamp": [
-          "#1f0001",
-          "#4d0009",
-          "#7d0d1a",
-          "#ac2831",
-          "#d44f51",
-          "#f17d7a",
-          "#ffb2ae",
-          "#ffe8e7"
+          "#2a0003",
+          "#53010b",
+          "#81101c",
+          "#af2a32",
+          "#d75556",
+          "#f68581",
+          "#febfbb",
+          "#feedec"
         ]
       },
       "danger-wash": {
-        "role": "status",
+        "role": "neutral",
         "displayName": "Danger Wash",
         "canonical": "#fdecee",
         "oklch": "oklch(95.7% 0.019 9.3)",
-        "theme": "light",
         "cssVar": "--danger-wash",
-        "purpose": "Fill behind Danger text.",
+        "purpose": "Error panel ground.",
         "tonalRamp": [
-          "#0f090a",
-          "#2b2324",
-          "#493f40",
-          "#6b5d5f",
-          "#8c7e80",
-          "#aea1a3",
-          "#d1c6c7",
-          "#f5eced"
+          "#161011",
+          "#2f2627",
+          "#4d4243",
+          "#6d5f61",
+          "#908284",
+          "#b4a7a9",
+          "#d8cecf",
+          "#f8eff0"
         ]
       },
       "ok": {
-        "role": "status",
+        "role": "neutral",
         "displayName": "OK",
         "canonical": "#0f7a3d",
         "oklch": "oklch(50.9% 0.130 151.5)",
-        "theme": "light",
         "cssVar": "--ok",
-        "purpose": "Success and published state (admin).",
+        "purpose": "Success marks (forms and admin).",
         "tonalRamp": [
-          "#001003",
-          "#002e12",
-          "#005024",
-          "#17743c",
-          "#41975c",
-          "#71b884",
-          "#9fdaad",
-          "#cefcd8"
+          "#001706",
+          "#023215",
+          "#005426",
+          "#18763d",
+          "#479a61",
+          "#79bd8b",
+          "#a9e1b6",
+          "#d4ffdd"
         ]
       },
       "ok-wash": {
-        "role": "status",
+        "role": "neutral",
         "displayName": "OK Wash",
         "canonical": "#e6f4ec",
         "oklch": "oklch(95.5% 0.018 161.1)",
-        "theme": "light",
         "cssVar": "--ok-wash",
-        "purpose": "Fill behind OK text.",
+        "purpose": "Success panel ground.",
         "tonalRamp": [
-          "#080c0a",
-          "#202723",
-          "#3c443f",
-          "#59645e",
-          "#7a867f",
-          "#9ea8a2",
-          "#c3ccc7",
-          "#e9f1ec"
+          "#0e1310",
+          "#242b27",
+          "#3e4842",
+          "#5b6660",
+          "#7e8983",
+          "#a3aea8",
+          "#cbd3ce",
+          "#edf4f0"
         ]
       },
       "warn": {
-        "role": "status",
+        "role": "neutral",
         "displayName": "Warn",
         "canonical": "#5c4300",
         "oklch": "oklch(39.9% 0.082 84.4)",
-        "theme": "light",
         "cssVar": "--warn",
-        "purpose": "Text of highlighted blanks in legal drafts.",
+        "purpose": "Warnings and unfilled legal placeholders.",
         "tonalRamp": [
-          "#110a00",
-          "#312200",
-          "#523f13",
-          "#765d29",
-          "#987f4b",
-          "#b8a276",
-          "#dac7a1",
-          "#fcedce"
+          "#191000",
+          "#362601",
+          "#564215",
+          "#785f2b",
+          "#9b8350",
+          "#bea87d",
+          "#e1cfab",
+          "#fff0d4"
         ]
       },
       "warn-wash": {
-        "role": "status",
+        "role": "neutral",
         "displayName": "Warn Wash",
         "canonical": "#fff3c4",
         "oklch": "oklch(96.2% 0.062 95.4)",
-        "theme": "light",
         "cssVar": "--warn-wash",
-        "purpose": "Fill behind highlighted blanks in legal drafts.",
+        "purpose": "Warning ground and placeholder highlight.",
         "tonalRamp": [
-          "#0f0b00",
-          "#2b250c",
-          "#4a4222",
-          "#6b613a",
-          "#8d825a",
-          "#aea582",
-          "#d1c9ac",
-          "#f5efd7"
+          "#161101",
+          "#2f290f",
+          "#4d4524",
+          "#6d633c",
+          "#90865f",
+          "#b4ab89",
+          "#d9d1b5",
+          "#f8f2da"
         ]
       },
-      "blue-text-dark": {
-        "role": "primary",
-        "displayName": "Blue Text (dark)",
-        "canonical": "#8db4ff",
-        "oklch": "oklch(77.1% 0.116 262.9)",
-        "theme": "dark",
-        "lightToken": "blue-text",
-        "purpose": "Blue words and line icons in dark (7.02:1 on dark Blue Wash, 8.26:1 on the dark slip).",
-        "tonalRamp": [
-          "#010824",
-          "#10234a",
-          "#274073",
-          "#3f5f9e",
-          "#5f81c3",
-          "#86a5e0",
-          "#afcafc",
-          "#e6efff"
-        ]
-      },
-      "ink-dark": {
-        "role": "secondary",
-        "displayName": "Outline Ink (dark)",
-        "canonical": "#9db8ff",
-        "oklch": "oklch(78.9% 0.106 268.0)",
-        "theme": "dark",
-        "lightToken": "ink",
-        "purpose": "Demo outlines and notice text in dark (7.46:1 on dark Blue Wash). Selection text too, where it fails on sky (1.19:1; drift).",
-        "tonalRamp": [
-          "#030822",
-          "#162247",
-          "#2f3f6f",
-          "#495e99",
-          "#6980be",
-          "#8ea4db",
-          "#b5c8f8",
-          "#e8eeff"
-        ]
-      },
-      "plate-dark": {
-        "role": "secondary",
-        "displayName": "WhatsApp Plate (dark)",
-        "canonical": "#0061f3",
-        "oklch": "oklch(54.4% 0.232 260.8)",
-        "theme": "dark",
-        "lightToken": "plate",
-        "purpose": "The plate in dark: Clinic Signal Blue, since deep ink vanishes on near-black (white on it 5.24:1).",
-        "tonalRamp": [
-          "#000827",
-          "#001f5b",
-          "#003996",
-          "#0054d6",
-          "#2d79ff",
-          "#6fa4ff",
-          "#abcaff",
-          "#e6efff"
-        ]
-      },
-      "ground-dark": {
+      "glass": {
         "role": "neutral",
-        "displayName": "Counter Gray (dark)",
-        "canonical": "#0b0f1a",
-        "oklch": "oklch(17.0% 0.024 268.5)",
-        "theme": "dark",
-        "lightToken": "ground",
-        "purpose": "Near-black page ground.",
+        "displayName": "Glass",
+        "canonical": "rgba(255, 255, 255, 0.66)",
+        "cssVar": "--glass",
+        "purpose": "Translucent white of floating controls only, with backdrop-filter blur(22px) saturate(180%); solid paper where blur is unsupported; 0.96 alpha under prefers-contrast: more.",
         "tonalRamp": [
-          "#090b11",
-          "#22252d",
-          "#3e424d",
-          "#5c616e",
-          "#7d8290",
-          "#a0a5b1",
-          "#c5c9d4",
-          "#ebeef7"
-        ]
-      },
-      "slip-dark": {
-        "role": "neutral",
-        "displayName": "Slip White (dark)",
-        "canonical": "#151b2b",
-        "oklch": "oklch(22.4% 0.033 268.0)",
-        "theme": "dark",
-        "lightToken": "slip",
-        "purpose": "Navy slips, groups, bars, tiles and the search field.",
-        "tonalRamp": [
-          "#080b13",
-          "#202530",
-          "#3c4250",
-          "#5a6173",
-          "#7a8295",
-          "#9ea5b6",
-          "#c3c9d8",
-          "#e9eefb"
-        ]
-      },
-      "wash-dark": {
-        "role": "neutral",
-        "displayName": "Blue Wash (dark)",
-        "canonical": "#17284a",
-        "oklch": "oklch(28.2% 0.067 262.8)",
-        "theme": "dark",
-        "lightToken": "wash",
-        "purpose": "Tinted fill for labels, active tabs and segments, quiet buttons, the stub WhatsApp action, row icons, the empty photo circle, the demo notice.",
-        "tonalRamp": [
-          "#040b1a",
-          "#19253b",
-          "#33425f",
-          "#4e6185",
-          "#6f83a8",
-          "#93a6c7",
-          "#bacae7",
-          "#e6efff"
-        ]
-      },
-      "wash-press-dark": {
-        "role": "neutral",
-        "displayName": "Wash Press (dark)",
-        "canonical": "#1e3463",
-        "oklch": "oklch(33.4% 0.087 263.5)",
-        "theme": "dark",
-        "lightToken": "wash-press",
-        "purpose": "Quiet-button hover.",
-        "tonalRamp": [
-          "#030a1e",
-          "#162441",
-          "#2e4167",
-          "#496090",
-          "#6982b4",
-          "#8fa5d2",
-          "#b6caf0",
-          "#e6efff"
-        ]
-      },
-      "line-dark": {
-        "role": "neutral",
-        "displayName": "Hairline (dark)",
-        "canonical": "#273049",
-        "oklch": "oklch(31.3% 0.047 268.5)",
-        "theme": "dark",
-        "lightToken": "line",
-        "purpose": "1px dividers, field borders, top bar and tab bar edges.",
-        "tonalRamp": [
-          "#070b16",
-          "#1f2534",
-          "#3a4156",
-          "#57617b",
-          "#77829d",
-          "#9ba5bd",
-          "#c1c9de",
-          "#e8eeff"
-        ]
-      },
-      "tear-dark": {
-        "role": "neutral",
-        "displayName": "Tear-Line Gray (dark)",
-        "canonical": "#3b4662",
-        "oklch": "oklch(39.7% 0.050 267.6)",
-        "theme": "dark",
-        "lightToken": "tear",
-        "purpose": "The 1.5px dashed tear line on slips; thin shelf scrollbar from 48rem.",
-        "tonalRamp": [
-          "#070b16",
-          "#1e2535",
-          "#394158",
-          "#56617c",
-          "#76829f",
-          "#9aa5bf",
-          "#c0c9df",
-          "#e7eeff"
-        ]
-      },
-      "text-dark": {
-        "role": "neutral",
-        "displayName": "Night Text (dark)",
-        "canonical": "#eef1f8",
-        "oklch": "oklch(95.8% 0.010 267.4)",
-        "theme": "dark",
-        "lightToken": "text",
-        "purpose": "Primary text in dark (16.92:1 on the dark ground).",
-        "tonalRamp": [
-          "#090b0f",
-          "#23252a",
-          "#404247",
-          "#5f6167",
-          "#808288",
-          "#a2a5ab",
-          "#c6c9d0",
-          "#ebeef5"
-        ]
-      },
-      "text-2-dark": {
-        "role": "neutral",
-        "displayName": "Slate Meta (dark)",
-        "canonical": "#aab2c9",
-        "oklch": "oklch(76.5% 0.034 270.3)",
-        "theme": "dark",
-        "lightToken": "text-2",
-        "purpose": "Secondary text in dark (8.11:1 on the dark slip).",
-        "tonalRamp": [
-          "#080b13",
-          "#212530",
-          "#3c4151",
-          "#5a6174",
-          "#7b8296",
-          "#9ea5b7",
-          "#c3c9d8",
-          "#eaeefb"
-        ]
-      },
-      "text-3-dark": {
-        "role": "neutral",
-        "displayName": "Placeholder Gray (dark)",
-        "canonical": "#8d96b0",
-        "oklch": "oklch(67.5% 0.040 270.2)",
-        "theme": "dark",
-        "lightToken": "text-3",
-        "purpose": "Placeholders in dark (5.82:1 on the dark slip).",
-        "tonalRamp": [
-          "#080b14",
-          "#202532",
-          "#3b4153",
-          "#596177",
-          "#7a8299",
-          "#9da5ba",
-          "#c2c9db",
-          "#e9eefd"
-        ]
-      },
-      "danger-dark": {
-        "role": "status",
-        "displayName": "Danger (dark)",
-        "canonical": "#ff8f98",
-        "oklch": "oklch(77.2% 0.135 15.6)",
-        "theme": "dark",
-        "lightToken": "danger",
-        "purpose": "Errors and destructive actions (admin).",
-        "tonalRamp": [
-          "#1f0004",
-          "#470a16",
-          "#70232e",
-          "#9c3d49",
-          "#c25f69",
-          "#e0888e",
-          "#feb2b6",
-          "#ffe8e9"
-        ]
-      },
-      "danger-wash-dark": {
-        "role": "status",
-        "displayName": "Danger Wash (dark)",
-        "canonical": "#3a161b",
-        "oklch": "oklch(25.7% 0.057 13.4)",
-        "theme": "dark",
-        "lightToken": "danger-wash",
-        "purpose": "Fill behind Danger text.",
-        "tonalRamp": [
-          "#160608",
-          "#351d20",
-          "#58383b",
-          "#7d5558",
-          "#a07679",
-          "#c09a9d",
-          "#e1c0c2",
-          "#ffe8e9"
-        ]
-      },
-      "ok-dark": {
-        "role": "status",
-        "displayName": "OK (dark)",
-        "canonical": "#74d6a0",
-        "oklch": "oklch(80.2% 0.122 157.9)",
-        "theme": "dark",
-        "lightToken": "ok",
-        "purpose": "Success and published state (admin).",
-        "tonalRamp": [
-          "#001006",
-          "#002e19",
-          "#00502f",
-          "#067447",
-          "#3b9768",
-          "#6eb88e",
-          "#9ddab5",
-          "#cbfcde"
-        ]
-      },
-      "ok-wash-dark": {
-        "role": "status",
-        "displayName": "OK Wash (dark)",
-        "canonical": "#11301f",
-        "oklch": "oklch(28.0% 0.049 157.1)",
-        "theme": "dark",
-        "lightToken": "ok-wash",
-        "purpose": "Fill behind OK text.",
-        "tonalRamp": [
-          "#030e07",
-          "#172a1f",
-          "#30483a",
-          "#4c6957",
-          "#6c8b78",
-          "#92ad9b",
-          "#b9d0c1",
-          "#e1f4e8"
-        ]
-      },
-      "warn-dark": {
-        "role": "status",
-        "displayName": "Warn (dark)",
-        "canonical": "#ffd98a",
-        "oklch": "oklch(90.1% 0.106 84.7)",
-        "theme": "dark",
-        "lightToken": "warn",
-        "purpose": "Text of highlighted blanks in legal drafts.",
-        "tonalRamp": [
-          "#110a00",
-          "#312200",
-          "#553e00",
-          "#7b5c05",
-          "#9e7d34",
-          "#bea166",
-          "#dfc695",
-          "#ffecc7"
-        ]
-      },
-      "warn-wash-dark": {
-        "role": "status",
-        "displayName": "Warn Wash (dark)",
-        "canonical": "#3a2e0c",
-        "oklch": "oklch(30.7% 0.052 89.3)",
-        "theme": "dark",
-        "lightToken": "warn-wash",
-        "purpose": "Fill behind highlighted blanks in legal drafts.",
-        "tonalRamp": [
-          "#100a01",
-          "#2c2410",
-          "#4b4128",
-          "#6c6041",
-          "#8e8161",
-          "#afa488",
-          "#d2c9b0",
-          "#f6eeda"
+          "rgba(255, 255, 255, 0.3)",
+          "rgba(255, 255, 255, 0.4)",
+          "rgba(255, 255, 255, 0.5)",
+          "rgba(255, 255, 255, 0.58)",
+          "rgba(255, 255, 255, 0.66)",
+          "rgba(255, 255, 255, 0.76)",
+          "rgba(255, 255, 255, 0.86)",
+          "rgba(255, 255, 255, 0.96)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "token": "--fs-xl",
-        "purpose": "Screen titles, search band title, the doctor's name on the profile header, the first letter in an empty photo circle, admin stat numbers."
+        "cssVar": "--fs-xxl",
+        "purpose": "Page titles, the home search headline, the doctor's name on the letterhead. Always ink, 700."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "cssVar": "--fs-xl",
+        "purpose": "Specialty section heads, doctor-page part titles, prose subheads. Always ink, 700."
       },
       "title": {
         "displayName": "Title",
-        "token": "--fs-l",
-        "purpose": "Slip names, shelf and section titles, empty-state titles."
+        "cssVar": "--fs-l",
+        "purpose": "Doctor names on cards and empty-state titles (ink, 700); fact values on the doctor page (600)."
       },
       "body": {
         "displayName": "Body",
-        "token": "--fs-m",
-        "purpose": "Running text and inputs; tabular numerals; prose capped at 44rem."
-      },
-      "body-strong": {
-        "displayName": "Body Strong",
-        "token": "--fs-m",
-        "purpose": "Buttons, contact plate, active top tab and segment (700); fact values, FAQ questions, inactive segments (500)."
+        "cssVar": "--fs-m",
+        "purpose": "All running text; bio and FAQ answers at 1.9 line height, legal prose at 1.95, held to the 36rem measure."
       },
       "label": {
         "displayName": "Label",
-        "token": "--fs-s",
-        "purpose": "Meta, the stub cell, labels, chips, tab labels, breadcrumbs, «عرض الكل», source lines, footer."
+        "cssVar": "--fs-s",
+        "purpose": "Meta, labels, fact names, the source line, breadcrumbs, tab names, footer."
       }
-    },
-    "themes": {
-      "light": {
-        "selector": ":root",
-        "colorScheme": "light",
-        "themeColor": "#ffffff"
-      },
-      "dark": {
-        "selector": ":root[data-theme=\"dark\"], and @media (prefers-color-scheme: dark) :root:not([data-theme=\"light\"])",
-        "colorScheme": "dark",
-        "themeColor": "#0b0f1a"
-      },
-      "picker": "Settings → المظهر (تلقائي / فاتح / داكن), src/components/ThemePicker.tsx; stored in localStorage \"panivo-theme\" (light | dark; auto removes it); applied before paint by an inline script in src/app/layout.tsx.",
-      "logo": "src/components/Wordmark.tsx renders both supplied artworks; .logo-light (wordmark-header.webp, made for white) shows in light, .logo-dark (wordmark-footer.webp, transparent) in dark. The footer always uses the transparent artwork.",
-      "unchangedInDark": [
-        "blue",
-        "blue-press",
-        "sky",
-        "on-blue",
-        "the search band",
-        "field-on-blue shadow"
-      ]
     },
     "shadows": [
       {
-        "name": "shadow",
-        "value": "0 1px 2px rgba(0, 26, 137, 0.06), 0 10px 24px -14px rgba(0, 26, 137, 0.22)",
-        "dark": "0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px -14px rgba(0, 0, 0, 0.7)",
-        "purpose": "Resting slips, groups, FAQ items, empty states, round buttons, the segmented track."
+        "name": "card-rest",
+        "cssVar": "--shadow",
+        "value": "0 0 0 1px #e4e7ee, 0 1px 2px rgba(14, 21, 48, 0.04), 0 14px 34px -20px rgba(0, 26, 137, 0.3)",
+        "purpose": "Every doctor card at rest (hairline ring + --shadow)."
       },
       {
-        "name": "slip-hover",
-        "value": "0 1px 2px rgba(0, 26, 137, 0.06), 0 16px 32px -14px rgba(0, 26, 137, 0.3)",
-        "purpose": "Slip hover under a fine pointer only. Literal in globals.css; not themed (drift in dark)."
+        "name": "card-lift",
+        "cssVar": "--shadow-lift",
+        "value": "0 0 0 1px #cfd5e1, 0 2px 4px rgba(14, 21, 48, 0.05), 0 22px 44px -22px rgba(0, 26, 137, 0.38)",
+        "purpose": "Doctor card under a hovering fine pointer."
       },
       {
-        "name": "shadow-float",
-        "value": "0 2px 6px rgba(0, 26, 137, 0.08), 0 16px 32px -12px rgba(0, 26, 137, 0.28)",
-        "dark": "0 2px 6px rgba(0, 0, 0, 0.45), 0 16px 32px -12px rgba(0, 0, 0, 0.75)",
-        "purpose": "Floating tab bar and the contact plate."
+        "name": "search-field",
+        "value": "0 0 0 1px rgba(0, 26, 137, 0.08), 0 18px 40px -22px rgba(0, 26, 137, 0.45)",
+        "purpose": "The search field only."
       },
       {
-        "name": "field-on-blue",
-        "value": "0 8px 20px -10px rgba(0, 26, 137, 0.55)",
-        "purpose": "The search field lifting off the blue band, both themes."
+        "name": "glass",
+        "cssVar": "--glass-shadow",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(14, 21, 48, 0.06), 0 14px 36px -14px rgba(0, 26, 137, 0.35)",
+        "purpose": "Tab bar, contact dock, round glass buttons. The top bar drops it for a 1px rgba(14, 21, 48, 0.06) hairline."
       },
       {
-        "name": "focus-ring",
-        "value": "outline: 3px solid #14b4ff; outline-offset: 2px",
-        "purpose": "All keyboard focus, both themes; fields use 0 0 0 3px rgba(20, 180, 255, 0.35) with a blue border."
+        "name": "focus",
+        "value": "outline: 3px solid #14b4ff; outline-offset: 3px",
+        "purpose": "Every focusable element; the search field (offset 2px) and the whole doctor card when its link is focused."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
+        "cssVar": "--ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Spring-like settle for press feedback and the FAQ plus-icon rotation (200ms)."
+        "purpose": "The one curve: presses, the card shadow, the FAQ plus, the rule draw."
       },
       {
         "name": "press",
-        "value": "120ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Scale-on-press: round button 0.92, heart 0.88, tab 0.94, tile and stub action 0.96, button and plate 0.97, slip 0.985."
+        "cssVar": "--press",
+        "value": "160ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Press feedback: scale 0.88 (heart) to 0.99 (card) by control size."
       },
       {
-        "name": "state",
-        "value": "150ms ease (colour, segments), 200ms ease (tab background, slip shadow)",
-        "purpose": "Colour and shadow state changes."
+        "name": "colour-change",
+        "value": "150ms ease",
+        "purpose": "Fill and colour changes on hover (200ms on the tab bar)."
       },
       {
-        "name": "theme-switch",
-        "value": "instant",
-        "purpose": "Theme changes apply at once by toggling data-theme; no cross-fade."
+        "name": "rule-draw",
+        "value": "scaleX(0 → 1), 700ms cubic-bezier(0.16, 1, 0.3, 1), 120ms delay, transform-origin right",
+        "purpose": "The one authored moment: the letterhead rule drawing under the doctor's name. Only under prefers-reduced-motion: no-preference."
       },
       {
         "name": "reduced-motion",
         "value": "transition-duration: 0.01ms; animation: none",
-        "purpose": "Global under prefers-reduced-motion: reduce."
+        "purpose": "Applied to everything under prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
       {
+        "name": "phone",
+        "value": "< 48rem",
+        "purpose": "1.5rem gutter, 3rem sections; two cards per home section, cards stacked; chips scroll sideways outside the search sheet; floating tab bar."
+      },
+      {
         "name": "tablet",
         "value": "48rem",
-        "purpose": "Gutter 1.5rem; band content capped at 44rem; shelves become minmax(21rem, 1fr) with a thin scrollbar; tiles go to 16px; doctor page centres at 44rem; slip addresses truncate to one line."
+        "purpose": "2rem gutter, 4rem sections; centred search sheet; cards repack into an auto-fill grid; chips wrap."
       },
       {
-        "name": "wide",
+        "name": "desktop",
         "value": "64rem",
-        "purpose": "The three tabs move into the top bar; floating tab bar and top-bar heart hidden; foot padding 3rem."
-      }
-    ],
-    "openDecisions": [
-      {
-        "name": "perforation-notches",
-        "status": "deferred",
-        "note": "Notches on the slip's tear line were considered and deferred; the tear is a dashed line only."
-      }
-    ],
-    "retired": [
-      {
-        "name": "verification-stamp",
-        "date": "2026-11-17",
-        "note": "Stamp component, its CSS and the «موثّق» wording removed by the owner; the doctor's photo leads the slip and the doctor page instead."
-      },
-      {
-        "name": "clinic-pages",
-        "date": "2026-11-17",
-        "note": "No public clinic pages or clinic slips; clinics exist in admin as the doctor's workplace."
-      },
-      {
-        "name": "correction-form",
-        "date": "2026-11-17",
-        "note": "Corrections go by email (CONTACT_EMAIL); the public form is gone."
-      }
-    ],
-    "outOfSystem": [
-      {
-        "path": "public/intro/index.html",
-        "note": "Static intro page built with a different kit (design-taste-frontend); not part of this system."
+        "purpose": "Floating tab bar hides; the three tabs move into the top bar."
       }
     ]
   },
   "components": [
     {
+      "name": "Letterhead Rule",
+      "kind": "custom",
+      "description": "The one ornament: 4px and 1px of Signal Blue, 6px apart, under page titles, section heads, card heads and the doctor's letterhead; draws in once on the doctor page.",
+      "html": "<div dir=\"rtl\" lang=\"ar\" class=\"ds-rule-demo\"><h2 class=\"ds-sect-title\">الجلدية</h2><div class=\"ds-rule ds-rule-draw\" aria-hidden=\"true\"></div></div>",
+      "css": ".ds-rule-demo { inline-size: 20rem; } .ds-sect-title { margin: 0 0 0.75rem; font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; font-size: 1.5rem; font-weight: 700; line-height: 1.4; color: var(--ink, #001a89); } .ds-rule { block-size: 11px; border-block-start: 4px solid var(--blue, #0061f3); border-block-end: 1px solid var(--blue, #0061f3); } @media (prefers-reduced-motion: no-preference) { .ds-rule-draw { transform-origin: right; animation: ds-rule-draw 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; } } @keyframes ds-rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }"
+    },
+    {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Solid Clinic Signal Blue action with white text in both themes; Pressed Blue on hover, scale 0.97 on press.",
-      "html": "<button class=\"ds-btn\" dir=\"rtl\">عرض الكل</button>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; min-block-size:3rem; padding-inline:1.25rem; border:0; border-radius:var(--r-ctl); background:var(--blue); color:#fff; font:700 var(--fs-m)/1.65 var(--font); cursor:pointer; transition:background-color 150ms ease, transform var(--press); } .ds-btn:hover { background:var(--blue-press); } .ds-btn:active { transform:scale(0.97); } .ds-btn:focus-visible { outline:3px solid var(--sky); outline-offset:2px; border-radius:8px; } .ds-btn:disabled { opacity:0.5; cursor:default; }"
+      "description": "Ink fill, white bold label; deepens to Pressed Ink on hover and scales on press.",
+      "html": "<button class=\"ds-btn\" dir=\"rtl\">تصفّح الأطباء</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-block-size: 3.25rem; padding-inline: 1.5rem; border: 0; border-radius: 14px; background: var(--ink, #001a89); color: #fff; font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color 150ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: var(--plate-press, #00137a); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid var(--sky, #14b4ff); outline-offset: 3px; }"
     },
     {
       "name": "Quiet Button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Blue Wash secondary action with Blue Text; Wash Press on hover.",
-      "html": "<button class=\"ds-btn-quiet\" dir=\"rtl\">تصفح التخصصات</button>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-btn-quiet { display:inline-flex; align-items:center; justify-content:center; min-block-size:3rem; padding-inline:1.25rem; border:0; border-radius:var(--r-ctl); background:var(--wash); color:var(--blue-text); font:700 var(--fs-m)/1.65 var(--font); cursor:pointer; transition:background-color 150ms ease, transform var(--press); } .ds-btn-quiet:hover { background:var(--wash-press); } .ds-btn-quiet:active { transform:scale(0.97); } .ds-btn-quiet:focus-visible { outline:3px solid var(--sky); outline-offset:2px; border-radius:8px; }"
+      "description": "Blue Wash fill with Link Blue text, for secondary routes.",
+      "html": "<button class=\"ds-btn-quiet\" dir=\"rtl\">تصفّح التخصصات الأخرى</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; min-block-size: 3.25rem; padding-inline: 1.5rem; border: 0; border-radius: 14px; background: var(--wash, #eef3ff); color: var(--blue-text, #0052cc); font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background-color 150ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-quiet:hover { background: var(--wash-press, #dfe9ff); } .ds-btn-quiet:active { transform: scale(0.97); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--sky, #14b4ff); outline-offset: 3px; }"
     },
     {
-      "name": "Search Band",
+      "name": "Contact Pair",
+      "kind": "button",
+      "refersTo": "cta-whatsapp",
+      "description": "WhatsApp (the ink plate) and call (the ink outline), always together and side by side, WhatsApp first.",
+      "html": "<div class=\"ds-acts\" dir=\"rtl\" lang=\"ar\"><a href=\"#\" class=\"ds-cta ds-cta-wa\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z\"/></svg>واتساب</a><a href=\"#\" class=\"ds-cta ds-cta-call\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z\"/></svg>اتصال</a></div>",
+      "css": ".ds-acts { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0.625rem; inline-size: 20rem; } .ds-cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-block-size: 3.25rem; padding-inline: 1rem; border: 0; border-radius: 14px; font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; font-size: 1rem; font-weight: 700; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease; } .ds-cta:active { transform: scale(0.97); } .ds-cta:focus-visible { outline: 3px solid var(--sky, #14b4ff); outline-offset: 3px; } .ds-cta-wa { background: var(--plate, #001a89); color: #fff; } .ds-cta-wa:hover { background: var(--plate-press, #00137a); } .ds-cta-call { background: var(--paper, #fff); color: var(--ink, #001a89); box-shadow: inset 0 0 0 1.5px var(--ink, #001a89); } .ds-cta-call:hover { background: var(--wash, #eef3ff); }"
+    },
+    {
+      "name": "Search Field",
       "kind": "input",
       "refersTo": "search-field",
-      "description": "Full-bleed brand-blue region (blue in both themes) owning the large search field and the five specialty tiles.",
-      "html": "<section class=\"ds-band\" dir=\"rtl\" lang=\"ar\"><h1 class=\"ds-band__title\">ابحث عن طبيبك في الرياض</h1><form class=\"ds-search\" role=\"search\"><input type=\"search\" placeholder=\"ابحث باسم الطبيب أو العيادة أو الحالة\" aria-label=\"ابحث عن طبيب\"><button type=\"submit\" class=\"ds-search__go\" aria-label=\"ابحث\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m20 20-4.2-4.2\"/></svg></button></form><ul class=\"ds-tiles\"><li><a class=\"ds-tile\" href=\"#\">جلدية</a></li><li><a class=\"ds-tile\" href=\"#\">تجميل وليزر</a></li><li><a class=\"ds-tile\" href=\"#\">عيون</a></li><li><a class=\"ds-tile\" href=\"#\">أسنان</a></li><li><a class=\"ds-tile\" href=\"#\">علاج طبيعي</a></li></ul></section>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-band { background:var(--blue); color:#fff; padding:1.25rem 1rem 1.5rem; font-family:var(--font); } .ds-band__title { margin:0 0 1rem; font-size:var(--fs-xl); font-weight:700; line-height:1.3; } .ds-search { display:flex; align-items:center; gap:0.5rem; block-size:3.5rem; padding-inline:1rem 0.375rem; border-radius:var(--r-ctl); background:var(--slip); color:var(--text); box-shadow:0 8px 20px -10px rgba(0,26,137,0.55); } .ds-search:focus-within { outline:3px solid var(--sky); outline-offset:2px; } .ds-search input { flex:1; min-inline-size:0; block-size:100%; border:0; background:transparent; outline:none; font:400 var(--fs-m) var(--font); color:inherit; caret-color:var(--blue); } .ds-search input::placeholder { color:var(--text-2); } .ds-search__go { display:grid; place-items:center; inline-size:2.75rem; block-size:2.75rem; border:0; border-radius:10px; background:var(--blue); color:#fff; cursor:pointer; transition:background-color 150ms ease; } .ds-search__go:hover { background:var(--blue-press); } .ds-tiles { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0.5rem; margin:1rem 0 0; padding:0; list-style:none; } .ds-tiles li { display:flex; } .ds-tile { flex:1; display:flex; align-items:center; justify-content:center; padding:0.75rem 0.25rem 0.625rem; border-radius:14px; background:var(--slip); color:var(--text); font-size:var(--fs-s); font-weight:500; line-height:1.3; text-align:center; text-decoration:none; transition:transform var(--press), background-color 150ms ease; } .ds-tile:hover { background:var(--wash); } .ds-tile:active { transform:scale(0.96); } .ds-tile:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }"
+      "description": "A 4rem paper field with a blue-tinted shadow and the ink search button at its end; the whole field takes the sky focus outline.",
+      "html": "<form class=\"ds-search\" dir=\"rtl\" lang=\"ar\" role=\"search\" onsubmit=\"return false\"><input type=\"search\" placeholder=\"اسم الطبيب أو العيادة أو الحالة\" aria-label=\"ابحث عن طبيب\"><button type=\"submit\" class=\"ds-search-go\" aria-label=\"ابحث\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg></button></form>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 0.5rem; inline-size: 24rem; block-size: 4rem; padding-inline: 1.25rem 0.5rem; border-radius: 18px; background: var(--paper, #fff); color: var(--text, #0e1530); box-shadow: 0 0 0 1px rgba(0, 26, 137, 0.08), 0 18px 40px -22px rgba(0, 26, 137, 0.45); font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; } .ds-search:focus-within { outline: 3px solid var(--sky, #14b4ff); outline-offset: 2px; } .ds-search input { flex: 1; min-inline-size: 0; block-size: 100%; border: 0; background: transparent; outline: none; font: inherit; font-size: 1rem; color: inherit; caret-color: var(--blue, #0061f3); } .ds-search input::placeholder { color: var(--text-3, #666e8c); } .ds-search-go { display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; border: 0; border-radius: 12px; background: var(--ink, #001a89); color: #fff; cursor: pointer; transition: background-color 150ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-search-go:hover { background: var(--plate-press, #00137a); } .ds-search-go:active { transform: scale(0.94); }"
     },
     {
-      "name": "Doctor Slip",
-      "kind": "card",
-      "refersTo": "slip",
-      "description": "Signature card: name, role, address and demo label at the start, the doctor's round photo at the end; below the dashed tear, the «الخبرة» cell and the heart plus WhatsApp actions.",
-      "html": "<article class=\"ds-slip\" dir=\"rtl\" lang=\"ar\"><div class=\"ds-slip__body\"><h3 class=\"ds-slip__name\"><a href=\"#\">د. سارة المثال</a></h3><p class=\"ds-slip__role\">استشارية جلدية</p><p class=\"ds-slip__where\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\"/></svg><span>عيادة تجريبية، حي الملقا</span></p><p class=\"ds-slip__demo\"><span class=\"ds-label-demo\">ملف تجريبي</span></p><div class=\"ds-slip__photo\"><span class=\"ds-avatar ds-avatar--empty\" aria-hidden=\"true\">س</span></div></div><div class=\"ds-slip__stub\"><dl class=\"ds-slip__cells\"><div class=\"ds-slip__cell\"><dt>الخبرة</dt><dd>12 سنة</dd></div></dl><span class=\"ds-slip__actions\"><button class=\"ds-fav\" aria-pressed=\"false\" aria-label=\"حفظ\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z\"/></svg></button><a class=\"ds-slip__wa\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z\"/></svg>واتساب</a></span></div></article>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-slip { position:relative; display:flex; flex-direction:column; max-inline-size:21rem; border-radius:var(--r-slip); background:var(--slip); color:var(--text); box-shadow:var(--shadow); font:400 var(--fs-m)/1.65 var(--font); font-variant-numeric:tabular-nums; transition:transform var(--press), box-shadow 200ms ease; } .ds-slip:hover { box-shadow:0 1px 2px rgba(0,26,137,0.06),0 16px 32px -14px rgba(0,26,137,0.3); } .ds-slip:active { transform:scale(0.985); } .ds-slip:focus-within { outline:3px solid var(--sky); outline-offset:2px; } .ds-slip__body { display:grid; grid-template-columns:1fr auto; gap:0.25rem 0.75rem; padding:1rem 1rem 0.875rem; } .ds-slip__name { grid-column:1; margin:0; font-size:var(--fs-l); font-weight:700; line-height:1.35; } .ds-slip__name a { color:inherit; text-decoration:none; outline:none; } .ds-slip__role, .ds-slip__where { grid-column:1; margin:0; color:var(--text-2); font-size:var(--fs-s); } .ds-slip__where { display:flex; align-items:center; gap:0.3rem; } .ds-slip__demo { grid-column:1; justify-self:start; margin:0.375rem 0 0; } .ds-slip__photo { grid-column:2; grid-row:1 / span 4; align-self:start; } .ds-avatar { display:block; inline-size:4.75rem; block-size:4.75rem; border-radius:50%; object-fit:cover; background:var(--wash); } .ds-avatar--empty { display:grid; place-items:center; color:var(--blue-text); font-size:var(--fs-xl); font-weight:700; line-height:1; } .ds-label-demo { display:inline-flex; padding:0.15rem 0.6rem; border-radius:999px; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); font-size:var(--fs-s); font-weight:500; line-height:1.6; } .ds-slip__stub { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0.5rem; padding:0.625rem 1rem 0.625rem 0.75rem; border-block-start:1.5px dashed var(--tear); font-size:var(--fs-s); } .ds-slip__cells { display:flex; margin:0; } .ds-slip__cell { display:grid; line-height:1.35; white-space:nowrap; } .ds-slip__cell dt { color:var(--text-2); } .ds-slip__cell dd { margin:0; font-weight:700; color:var(--text); } .ds-slip__actions { display:flex; align-items:center; gap:0.25rem; } .ds-fav { display:grid; place-items:center; inline-size:2.75rem; block-size:2.75rem; border:0; border-radius:50%; background:transparent; color:var(--text-2); cursor:pointer; transition:transform var(--press), color 150ms ease; } .ds-fav[aria-pressed=\"true\"] { color:var(--blue-text); } .ds-fav:active { transform:scale(0.88); } .ds-fav:focus-visible { outline:3px solid var(--sky); outline-offset:2px; } .ds-slip__wa { display:inline-flex; align-items:center; gap:0.375rem; min-block-size:2.75rem; padding-inline:0.75rem; white-space:nowrap; border-radius:10px; background:var(--wash); color:var(--blue-text); font-weight:700; text-decoration:none; transition:transform var(--press); } .ds-slip__wa:active { transform:scale(0.96); } .ds-slip__wa:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }"
-    },
-    {
-      "name": "Profile Header",
-      "kind": "custom",
-      "refersTo": "doctor-photo-large",
-      "description": "Doctor page header: the 6.5rem round photo (or first-letter circle) beside name, role and tags. No seal row.",
-      "html": "<header class=\"ds-profile\" dir=\"rtl\" lang=\"ar\"><span class=\"ds-avatar-lg\" aria-hidden=\"true\">س</span><div><h1 class=\"ds-profile__name\">د. سارة المثال</h1><p class=\"ds-profile__role\">استشارية جلدية</p><p class=\"ds-profile__tags\"><a class=\"ds-label\" href=\"#\">جلدية</a><span class=\"ds-label ds-label--demo\">ملف تجريبي</span></p></div></header>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-profile { display:grid; grid-template-columns:auto 1fr; gap:0.75rem; align-items:start; max-inline-size:44rem; padding:1.25rem 1rem 1rem; border-radius:var(--r-slip); background:var(--slip); color:var(--text); box-shadow:var(--shadow); font:400 var(--fs-m)/1.65 var(--font); } .ds-avatar-lg { align-self:center; display:grid; place-items:center; inline-size:6.5rem; block-size:6.5rem; border-radius:50%; background:var(--wash); color:var(--blue-text); font-size:var(--fs-xl); font-weight:700; line-height:1; } .ds-profile__name { margin:0.5rem 0 0.25rem; font-size:var(--fs-xl); font-weight:700; line-height:1.25; } .ds-profile__role { margin:0; color:var(--text-2); } .ds-profile__tags { display:flex; flex-wrap:wrap; gap:0.375rem; margin:0.625rem 0 0; } .ds-label { display:inline-flex; align-items:center; padding:0.15rem 0.6rem; border-radius:999px; background:var(--wash); color:var(--blue-text); font-size:var(--fs-s); font-weight:500; line-height:1.6; white-space:nowrap; text-decoration:none; } a.ds-label:focus-visible { outline:3px solid var(--sky); outline-offset:2px; } .ds-label--demo { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }"
-    },
-    {
-      "name": "Labels",
+      "name": "Specialty Chips",
       "kind": "chip",
-      "refersTo": "label",
-      "description": "Blue Wash specialty label beside the outlined Outline Ink demo marker (never filled), and a Counter Gray chip.",
-      "html": "<p class=\"ds-labels\" dir=\"rtl\" lang=\"ar\"><a class=\"ds-label\" href=\"#\">جلدية</a><span class=\"ds-label ds-label--demo\">ملف تجريبي</span><span class=\"ds-chip\">حب الشباب</span></p>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-labels { display:flex; flex-wrap:wrap; gap:0.375rem; margin:0; font-family:var(--font); } .ds-label { display:inline-flex; align-items:center; gap:0.3rem; padding:0.15rem 0.6rem; border-radius:999px; background:var(--wash); color:var(--blue-text); font-size:var(--fs-s); font-weight:500; line-height:1.6; white-space:nowrap; text-decoration:none; } a.ds-label:hover { background:var(--wash-press); } a.ds-label:focus-visible { outline:3px solid var(--sky); outline-offset:2px; } .ds-label--demo { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); } .ds-chip { padding:0.35rem 0.8rem; border-radius:999px; background:var(--ground); color:var(--text); font-size:var(--fs-s); }"
+      "refersTo": "chip",
+      "description": "Text-only pills; the specialty being browsed is filled ink and stays marked.",
+      "html": "<ul class=\"ds-chips\" dir=\"rtl\" lang=\"ar\"><li><a href=\"#\" class=\"ds-chip\" aria-current=\"page\">جلدية</a></li><li><a href=\"#\" class=\"ds-chip\">تجميل وليزر</a></li><li><a href=\"#\" class=\"ds-chip\">عيون</a></li><li><a href=\"#\" class=\"ds-chip\">أسنان</a></li><li><a href=\"#\" class=\"ds-chip\">علاج طبيعي</a></li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 0.625rem; margin: 0; padding: 0; list-style: none; } .ds-chip { display: inline-flex; align-items: center; min-block-size: 2.75rem; padding-inline: 1.125rem; border-radius: 999px; background: var(--paper, #fff); box-shadow: inset 0 0 0 1px var(--line-strong, #cfd5e1); color: var(--text, #0e1530); font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; font-size: 1rem; font-weight: 500; white-space: nowrap; text-decoration: none; transition: background-color 150ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-chip:hover { box-shadow: inset 0 0 0 1px var(--ink, #001a89); } .ds-chip:active { transform: scale(0.97); } .ds-chip:focus-visible { outline: 3px solid var(--sky, #14b4ff); outline-offset: 3px; } .ds-chip[aria-current='page'] { background: var(--ink, #001a89); color: #fff; box-shadow: none; }"
+    },
+    {
+      "name": "Doctor Card",
+      "kind": "card",
+      "refersTo": "doctor-card",
+      "description": "A small letterhead: photo, name and role, the double rule, clinic and meta, then the contact pair; the whole card is one link.",
+      "html": "<article class=\"ds-doc\" dir=\"rtl\" lang=\"ar\"><div class=\"ds-doc-head\"><span class=\"ds-avatar\" aria-hidden=\"true\">س</span><div><h3 class=\"ds-doc-name\"><a href=\"#\">د. سارة المثال</a></h3><p class=\"ds-doc-role\">استشارية جلدية</p></div></div><button class=\"ds-fav\" aria-pressed=\"false\" aria-label=\"حفظ\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7.5-4.6-9.2-9.3C1.7 7.5 3.8 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.2 0 5.3 3 4.2 6.2C19.5 15.4 12 20 12 20Z\"/></svg></button><div class=\"ds-rule\" aria-hidden=\"true\"></div><p class=\"ds-doc-place\">عيادة المثال، حي العليا</p><p class=\"ds-doc-meta\"><span>12 سنة خبرة</span><span class=\"ds-label-demo\">ملف تجريبي</span></p><div class=\"ds-acts\"><a href=\"#\" class=\"ds-cta ds-cta-wa\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z\"/></svg>واتساب</a><a href=\"#\" class=\"ds-cta ds-cta-call\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z\"/></svg>اتصال</a></div></article>",
+      "css": ".ds-doc { position: relative; display: flex; flex-direction: column; inline-size: 21rem; padding: 1.5rem; border-radius: 22px; background: var(--paper, #fff); color: var(--text, #0e1530); font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; font-size: 1rem; line-height: 1.75; box-shadow: 0 0 0 1px var(--line, #e4e7ee), 0 1px 2px rgba(14, 21, 48, 0.04), 0 14px 34px -20px rgba(0, 26, 137, 0.3); transition: box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-doc:hover { box-shadow: 0 0 0 1px var(--line-strong, #cfd5e1), 0 2px 4px rgba(14, 21, 48, 0.05), 0 22px 44px -22px rgba(0, 26, 137, 0.38); } .ds-doc:active { transform: scale(0.99); } .ds-doc:focus-within { outline: 3px solid var(--sky, #14b4ff); outline-offset: 3px; } .ds-doc p, .ds-doc h3 { margin: 0; } .ds-doc-head { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; } .ds-avatar { display: grid; place-items: center; inline-size: 4.5rem; block-size: 4.5rem; border-radius: 50%; background: var(--wash, #eef3ff); color: var(--blue-text, #0052cc); font-size: 1.5rem; font-weight: 700; line-height: 1; } .ds-doc-name { font-size: 1.1875rem; font-weight: 700; line-height: 1.4; color: var(--ink, #001a89); } .ds-doc-name a { color: inherit; text-decoration: none; } .ds-doc-name a:focus-visible { outline: none; } .ds-doc-role { color: var(--text-2, #4a5373); line-height: 1.5; } .ds-fav { position: absolute; inset-block-start: 1.25rem; inset-inline-end: 1.25rem; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; border: 0; border-radius: 50%; background: transparent; color: var(--text-2, #4a5373); cursor: pointer; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms ease; } .ds-fav:active { transform: scale(0.88); } .ds-fav[aria-pressed='true'] { color: var(--blue, #0061f3); } .ds-rule { block-size: 11px; border-block-start: 4px solid var(--blue, #0061f3); border-block-end: 1px solid var(--blue, #0061f3); } .ds-doc .ds-rule { margin-block: 1.25rem 1rem; } .ds-doc-place { line-height: 1.6; } .ds-doc-meta { margin-block-start: 0.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; color: var(--text-2, #4a5373); font-size: 0.875rem; } .ds-label-demo { display: inline-flex; padding: 0.2rem 0.75rem; border-radius: 999px; color: var(--ink, #001a89); box-shadow: inset 0 0 0 1px var(--ink, #001a89); font-size: 0.875rem; font-weight: 500; line-height: 1.6; } .ds-acts { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0.625rem; margin-block-start: auto; padding-block-start: 1.5rem; } .ds-cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-block-size: 3.25rem; padding-inline: 1rem; border: 0; border-radius: 14px; font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; font-size: 1rem; font-weight: 700; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease; } .ds-cta:active { transform: scale(0.97); } .ds-cta:focus-visible { outline: 3px solid var(--sky, #14b4ff); outline-offset: 3px; } .ds-cta-wa { background: var(--plate, #001a89); color: #fff; } .ds-cta-wa:hover { background: var(--plate-press, #00137a); } .ds-cta-call { background: var(--paper, #fff); color: var(--ink, #001a89); box-shadow: inset 0 0 0 1.5px var(--ink, #001a89); } .ds-cta-call:hover { background: var(--wash, #eef3ff); }"
     },
     {
       "name": "Floating Tab Bar",
       "kind": "nav",
       "refersTo": "tab-bar",
-      "description": "Phone and tablet navigation: a Slip White pill hovering above the bottom edge; active tab is a Blue Wash pill with Blue Text. From 64rem these tabs move into the top bar.",
-      "html": "<nav class=\"ds-tabbar\" dir=\"rtl\" lang=\"ar\" aria-label=\"التنقل الرئيسي\"><a class=\"ds-tab\" href=\"#\" aria-current=\"page\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 10.5 12 3.5l8.5 7\"/><path d=\"M5.5 9v10.5h4.5v-6h4v6h4.5V9\"/></svg>الرئيسية</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-tab__icon\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z\"/></svg><span class=\"ds-badge\">3</span></span>المحفوظات</a><a class=\"ds-tab\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z\"/></svg>الإعدادات</a></nav>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-tabbar { display:grid; grid-template-columns:repeat(3,1fr); gap:0.25rem; inline-size:min(calc(100% - 2rem),22rem); margin-inline:auto; padding:0.375rem; border:1px solid var(--line); border-radius:999px; background:var(--slip); box-shadow:var(--shadow-float); font-family:var(--font); } .ds-tab { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.1rem; min-block-size:3.25rem; border-radius:999px; color:var(--text-2); font-size:var(--fs-s); font-weight:500; text-decoration:none; transition:background-color 200ms ease, color 200ms ease, transform var(--press); } .ds-tab:hover { color:var(--text); } .ds-tab:active { transform:scale(0.94); } .ds-tab:focus-visible { outline:3px solid var(--sky); outline-offset:2px; } .ds-tab[aria-current=\"page\"] { background:var(--wash); color:var(--blue-text); font-weight:700; } .ds-tab__icon { position:relative; } .ds-badge { position:absolute; inset-block-start:-0.35rem; inset-inline-end:-0.7rem; min-inline-size:1.35rem; block-size:1.35rem; padding-inline:0.3rem; border-radius:999px; background:var(--blue); color:#fff; font-size:var(--fs-s); font-weight:700; line-height:1.35rem; text-align:center; }"
+      "description": "A liquid-glass pill floating above the bottom edge on screens below 64rem; the current item turns ink on a faint blue tint.",
+      "html": "<div class=\"ds-tab-stage\"><nav class=\"ds-tabbar\" dir=\"rtl\" lang=\"ar\" aria-label=\"التنقل الرئيسي\"><a href=\"#\" class=\"ds-tab\" aria-current=\"page\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z\"/></svg>الرئيسية</a><a href=\"#\" class=\"ds-tab\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-7.5-4.6-9.2-9.3C1.7 7.5 3.8 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.2 0 5.3 3 4.2 6.2C19.5 15.4 12 20 12 20Z\"/></svg>المحفوظات</a><a href=\"#\" class=\"ds-tab\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z\"/></svg>الإعدادات</a></nav></div>",
+      "css": ".ds-tab-stage { padding: 2rem 1rem; background: var(--ground, #f6f7fa); } .ds-tabbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; inline-size: 22rem; max-inline-size: 100%; margin-inline: auto; padding: 0.4rem; border-radius: 999px; background: var(--paper, #fff); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(14, 21, 48, 0.06), 0 14px 36px -14px rgba(0, 26, 137, 0.35); font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; } @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-tabbar { background: rgba(255, 255, 255, 0.66); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); } } .ds-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem; min-block-size: 3.5rem; border-radius: 999px; color: var(--text-2, #4a5373); font-size: 0.875rem; font-weight: 500; text-decoration: none; transition: background-color 200ms ease, color 200ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-tab:active { transform: scale(0.94); } .ds-tab:focus-visible { outline: 3px solid var(--sky, #14b4ff); outline-offset: 3px; } .ds-tab[aria-current='page'] { background: rgba(0, 97, 243, 0.1); color: var(--ink, #001a89); font-weight: 700; }"
     },
     {
-      "name": "Contact Plate",
-      "kind": "button",
-      "refersTo": "contact-plate",
-      "description": "The doctor page's single reversed plate: the WhatsApp contact bar; deep ink in light, Clinic Signal Blue in dark.",
-      "html": "<a class=\"ds-plate\" dir=\"rtl\" lang=\"ar\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z\"/></svg>تواصل مع العيادة عبر واتساب</a>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-plate { display:flex; align-items:center; justify-content:center; gap:0.625rem; inline-size:min(calc(100% - 2rem),30rem); min-block-size:3.5rem; margin-inline:auto; border-radius:999px; background:var(--plate); color:#fff; font:700 var(--fs-m)/1.65 var(--font); text-decoration:none; box-shadow:var(--shadow-float); transition:transform var(--press); } .ds-plate:active { transform:scale(0.97); } .ds-plate:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }"
-    },
-    {
-      "name": "Fact Row",
+      "name": "Doctor Letterhead",
       "kind": "custom",
-      "refersTo": "group-row",
-      "description": "Grouped-list fact on the doctor page: Blue Wash icon tile, label, value, and the source with its check date beside it.",
-      "html": "<ul class=\"ds-group\" dir=\"rtl\" lang=\"ar\"><li class=\"ds-fact\"><span class=\"ds-fact__icon\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 20.5v-15a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15\"/><path d=\"M14.5 9.5h4a1 1 0 0 1 1 1v10\"/><path d=\"M3 20.5h18M8 8h3M8 11.5h3M8 15h3\"/></svg></span><span class=\"ds-fact__label\">العيادة</span><span class=\"ds-fact__value\">مجمع تجريبي</span><span class=\"ds-fact__src\">موقع العيادة · تحقق 2026/10/18</span></li><li class=\"ds-fact\"><span class=\"ds-fact__icon\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\"/></svg></span><span class=\"ds-fact__label\">الحي</span><span class=\"ds-fact__value\">حي الملقا</span><span class=\"ds-fact__src\">موقع العيادة · تحقق 2026/10/18</span></li></ul>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-group { margin:0; padding:0; list-style:none; border-radius:var(--r-slip); background:var(--slip); box-shadow:var(--shadow); overflow:hidden; font:400 var(--fs-m)/1.65 var(--font); color:var(--text); font-variant-numeric:tabular-nums; } .ds-fact { display:grid; grid-template-columns:auto 1fr; gap:0.15rem 0.875rem; padding:0.875rem 1rem; } .ds-fact + .ds-fact { border-block-start:1px solid var(--line); } .ds-fact__icon { grid-row:span 3; display:grid; place-items:center; inline-size:2.25rem; block-size:2.25rem; border-radius:10px; background:var(--wash); color:var(--blue-text); } .ds-fact__label, .ds-fact__src { font-size:var(--fs-s); color:var(--text-2); } .ds-fact__value { font-weight:500; } .ds-fact__value a { color:var(--blue-text); text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; } .ds-fact__value a:focus-visible { outline:3px solid var(--sky); outline-offset:2px; border-radius:8px; }"
+      "refersTo": "avatar-letterhead",
+      "description": "The doctor page's head: centred photo, the name in Display ink, role and clinic, labels, then the rule drawing in once; parts follow at the 36rem measure.",
+      "html": "<header class=\"ds-lh\" dir=\"rtl\" lang=\"ar\"><span class=\"ds-lh-photo\" aria-hidden=\"true\">س</span><h1 class=\"ds-lh-name\">د. سارة المثال</h1><p class=\"ds-lh-role\">استشارية جلدية · عيادة المثال</p><p class=\"ds-lh-tags\"><a href=\"#\" class=\"ds-label\">جلدية</a></p></header><div class=\"ds-rule ds-rule-draw\" aria-hidden=\"true\"></div><section class=\"ds-part\" dir=\"rtl\" lang=\"ar\"><h2 class=\"ds-part-title\">نبذة</h2><p>نص تجريبي يوضح طول السطر عند عرض القراءة الثابت في صفحة الطبيب.</p></section>",
+      "css": ".ds-lh, .ds-part { font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; color: var(--text, #0e1530); } .ds-lh { display: flex; flex-direction: column; align-items: center; text-align: center; inline-size: 24rem; } .ds-lh p, .ds-lh h1, .ds-part h2, .ds-part p { margin: 0; } .ds-lh-photo { display: grid; place-items: center; inline-size: 8rem; block-size: 8rem; border-radius: 50%; background: var(--wash, #eef3ff); color: var(--blue-text, #0052cc); font-size: 2rem; font-weight: 700; } .ds-lh-name { margin-block-start: 1.5rem !important; font-size: 2rem; font-weight: 700; line-height: 1.3; color: var(--ink, #001a89); } .ds-lh-role { margin-block-start: 0.5rem !important; color: var(--text-2, #4a5373); font-size: 1rem; } .ds-lh-tags { margin-block-start: 1rem !important; } .ds-label { display: inline-flex; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--wash, #eef3ff); color: var(--blue-text, #0052cc); font-size: 0.875rem; font-weight: 500; line-height: 1.6; text-decoration: none; } .ds-label:focus-visible { outline: 3px solid var(--sky, #14b4ff); outline-offset: 3px; } .ds-rule { block-size: 11px; border-block-start: 4px solid var(--blue, #0061f3); border-block-end: 1px solid var(--blue, #0061f3); } .ds-rule { inline-size: 24rem; margin-block-start: 2rem; } @media (prefers-reduced-motion: no-preference) { .ds-rule-draw { transform-origin: right; animation: ds-lh-draw 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; } } @keyframes ds-lh-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } } .ds-part { inline-size: 24rem; margin-block-start: 2.5rem; } .ds-part-title { margin-block-end: 0.875rem !important; font-size: 1.5rem; font-weight: 700; color: var(--ink, #001a89); } .ds-part p { line-height: 1.9; }"
     },
     {
-      "name": "Theme Picker",
+      "name": "Contact Dock",
       "kind": "custom",
-      "refersTo": "segmented-control",
-      "description": "Settings → المظهر: three segments (تلقائي / فاتح / داكن); the chosen one is Blue Wash with Blue Text.",
-      "html": "<fieldset class=\"ds-seg\" dir=\"rtl\" lang=\"ar\"><legend class=\"ds-seg__legend\">المظهر</legend><div class=\"ds-seg__track\"><label class=\"ds-seg__item\"><input type=\"radio\" name=\"ds-theme\" checked><span>تلقائي</span></label><label class=\"ds-seg__item\"><input type=\"radio\" name=\"ds-theme\"><span>فاتح</span></label><label class=\"ds-seg__item\"><input type=\"radio\" name=\"ds-theme\"><span>داكن</span></label></div></fieldset>",
-      "css": ":host { color-scheme:light; --blue:#0061f3; --blue-press:#0052cc; --blue-text:#0052cc; --sky:#14b4ff; --ink:#001a89; --plate:#001a89; --ground:#f2f3f6; --slip:#ffffff; --wash:#eaf1ff; --wash-press:#dce8ff; --line:#e3e6ee; --tear:#c9cedb; --text:#0e1530; --text-2:#4a5373; --text-3:#666e8c; --danger:#b4232f; --danger-wash:#fdecee; --ok:#0f7a3d; --ok-wash:#e6f4ec; --warn:#5c4300; --warn-wash:#fff3c4; --shadow:0 1px 2px rgba(0,26,137,0.06),0 10px 24px -14px rgba(0,26,137,0.22); --shadow-float:0 2px 6px rgba(0,26,137,0.08),0 16px 32px -12px rgba(0,26,137,0.28); --fs-s:0.8125rem; --fs-m:1rem; --fs-l:1.25rem; --fs-xl:1.75rem; --r-slip:18px; --r-ctl:12px; --ease-out:cubic-bezier(0.16,1,0.3,1); --press:120ms var(--ease-out); --font:\"Readex Pro Variable\",\"Readex Pro\",Tahoma,sans-serif; } @media (prefers-color-scheme: dark) { :host { color-scheme:dark; --blue-text:#8db4ff; --ink:#9db8ff; --plate:#0061f3; --ground:#0b0f1a; --slip:#151b2b; --wash:#17284a; --wash-press:#1e3463; --line:#273049; --tear:#3b4662; --text:#eef1f8; --text-2:#aab2c9; --text-3:#8d96b0; --danger:#ff8f98; --danger-wash:#3a161b; --ok:#74d6a0; --ok-wash:#11301f; --warn:#ffd98a; --warn-wash:#3a2e0c; --shadow:0 1px 2px rgba(0,0,0,0.4),0 10px 24px -14px rgba(0,0,0,0.7); --shadow-float:0 2px 6px rgba(0,0,0,0.45),0 16px 32px -12px rgba(0,0,0,0.75); } } .ds-seg { margin:0; padding:0; border:0; font:400 var(--fs-m)/1.65 var(--font); max-inline-size:24rem; } .ds-seg__legend { margin-block-end:0.5rem; color:var(--text-2); font-size:var(--fs-s); font-weight:500; } .ds-seg__track { display:grid; grid-template-columns:repeat(3,1fr); gap:0.25rem; padding:0.25rem; border-radius:var(--r-ctl); background:var(--slip); box-shadow:var(--shadow); } .ds-seg__item { position:relative; } .ds-seg__item input { position:absolute; opacity:0; inset:0; margin:0; cursor:pointer; } .ds-seg__item span { display:grid; place-items:center; min-block-size:2.75rem; border-radius:9px; color:var(--text-2); font-weight:500; transition:background-color 150ms ease, color 150ms ease; } .ds-seg__item input:checked + span { background:var(--wash); color:var(--blue-text); font-weight:700; } .ds-seg__item input:focus-visible + span { outline:3px solid var(--sky); outline-offset:1px; }"
+      "refersTo": "contact-dock",
+      "description": "The doctor page's floating glass panel holding only the WhatsApp and call buttons.",
+      "html": "<div class=\"ds-dock-stage\"><div class=\"ds-dock\" dir=\"rtl\" lang=\"ar\"><a href=\"#\" class=\"ds-cta ds-cta-wa\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z\"/></svg>تواصل عبر واتساب</a><a href=\"#\" class=\"ds-cta ds-cta-call\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z\"/></svg>اتصال</a></div></div>",
+      "css": ".ds-dock-stage { padding: 2rem 1rem; background: var(--ground, #f6f7fa); } .ds-dock { display: grid; grid-template-columns: 1.45fr 1fr; gap: 0.625rem; inline-size: 32rem; max-inline-size: 100%; margin-inline: auto; padding: 0.625rem; border-radius: 22px; background: var(--paper, #fff); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 0 0 1px rgba(14, 21, 48, 0.06), 0 14px 36px -14px rgba(0, 26, 137, 0.35); } @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ds-dock { background: rgba(255, 255, 255, 0.66); -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%); } } .ds-cta { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-block-size: 3.25rem; padding-inline: 1rem; border: 0; border-radius: 14px; font-family: 'Readex Pro Variable', 'Readex Pro', Tahoma, sans-serif; font-size: 1rem; font-weight: 700; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease; } .ds-cta:active { transform: scale(0.97); } .ds-cta:focus-visible { outline: 3px solid var(--sky, #14b4ff); outline-offset: 3px; } .ds-cta-wa { background: var(--plate, #001a89); color: #fff; } .ds-cta-wa:hover { background: var(--plate-press, #00137a); } .ds-cta-call { background: var(--paper, #fff); color: var(--ink, #001a89); box-shadow: inset 0 0 0 1.5px var(--ink, #001a89); } .ds-cta-call:hover { background: var(--wash, #eef3ff); } .ds-dock .ds-cta { min-block-size: 3.5rem; }"
     }
   ],
   "narrative": {
-    "northStar": "The Appointment Slip",
-    "overview": "Every doctor in PANIVO is a white appointment slip lying on a light-gray counter, and every slip leads with the doctor's own face: a round photo the doctor approved, or, until one is approved, a quiet Blue Wash circle holding the first letter of the name. There is no verification badge. Every listed doctor has consented, so the system does not decorate trust; it shows it as plain facts, each with its source and the date it was last checked. Everything else stays quiet so the face, the name and the WhatsApp action are the three things a patient sees.\n\nThe world is Arabic-first and right-to-left, set in one sturdy sans (Readex Pro) at exactly four sizes, in Modern Standard Arabic. Brand blue does not sprinkle; it owns whole regions (the search band, the primary button, badges), and that band stays brand blue in both themes. Deep ink blue is the one reversed plate per screen (the doctor page's WhatsApp bar) and the outline of demo markers. Density follows the delivery-app reference the owner named: large cards, one swipeable shelf per specialty, very few words. The site lists doctors only; clinics are a doctor's workplace, named on the slip, never a page of their own.\n\nThere are two themes. Light is white slips on cool light gray around the owner's three blues. Dark follows the phone unless the visitor picks a theme in Settings (المظهر: تلقائي / فاتح / داكن): deep navy slips on a near-black ground, light blue for words and outlines, and the plate turning Signal Blue. The category default this world refuses is a white list of interchangeable doctor cards with star ratings and stock portraits: no ratings, no rank numbers, no portrait the doctor did not approve. The separate static intro page (`public/intro/index.html`) was built with a different kit and is outside this system; do not take values from it.",
+    "northStar": "The Doctor's Letterhead",
+    "overview": "Every doctor in PANIVO is presented the way a clinic presents itself on its own referral paper: the doctor's approved photo, the name set large in ink blue, a double blue rule drawn under the head, and then the letter's sections in reading order. On the doctor's page that order is fixed: نبذة (about), then يعالج (treats), then المعلومات (facts), closed by a single line naming the source and the date it was last checked for the whole profile. The paper is white, the margins are generous, and the page says very little besides what a patient needs to choose and contact a clinic.\n\nThe world is Arabic-first and right-to-left, set in one face (Readex Pro, self-hosted) at exactly five sizes, in Modern Standard Arabic. Two values carry the page, ink and white; colour is kept for its jobs. Signal Blue draws the letterhead rule, the links and selection; Letterhead Ink sets names, headings, the reversed WhatsApp plate and every primary action; Sky appears only as the focus ring. There is one ornament (the double rule) and one authored motion (that rule drawing itself under the doctor's name as the page opens). Icons appear only where they are the control. Floating controls that content scrolls beneath (the top bar, the tab bar, the contact dock, the round back, share and save buttons) are liquid glass; content is always paper. The theme is light only.\n\nThe category default this world refuses is the cramped stack of doctor cards with icon rows, small text and star ratings, and the retail-app shelf that cuts cards at the screen edge. Here no card is cut, no rating or rank is shown, no portrait appears that the doctor did not approve, and placement is never explained or decorated. The separate static intro page (`public/intro/index.html`) was built with a different kit and is outside this system; do not take values from it.",
     "keyCharacteristics": [
-      "White slips (18px corners, soft tinted shadow) on a counter-gray ground; in dark, navy slips on near-black.",
-      "Every slip and the doctor page lead with the doctor's round photo (or the first-letter circle).",
-      "A dashed tear line separates the facts from the stub: one «الخبرة» cell, then the heart and WhatsApp.",
-      "Brand blue owns regions in both themes; words in blue use Blue Text; sky blue appears only as focus and selection.",
-      "One face, four sizes, three weights (400, 500, 700); tabular numerals everywhere.",
-      "Floating pill tab bar on phones and tablets; from 64rem the three tabs move into the top bar.",
-      "Logical (inline/block) properties throughout, so the layout is native RTL."
+      "White paper (#ffffff) and the lightest cool gray as the only grounds.",
+      "Names and headings in Letterhead Ink, bold, on a five-size fixed scale.",
+      "The letterhead double rule (4px + 6px gap + 1px of Signal Blue) as the one ornament, under page titles, section heads, every card head and the doctor's head.",
+      "Whole cards only: two stacked per specialty on a phone, a grid on wider screens.",
+      "A fixed ~36rem reading measure for the doctor page and long text.",
+      "WhatsApp (the ink plate) and call (ink outline) side by side, always together.",
+      "Liquid glass only on floating controls, with a solid paper fallback.",
+      "Light only; one motion moment, reduced-motion safe."
     ],
     "rules": [
       {
-        "name": "The Three Blues, Three Jobs Rule",
-        "body": "Clinic Signal Blue owns regions, deep ink is the plate and the demo outline, Focus Sky is focus. A blue doing another blue's job is wrong.",
+        "name": "The One Colour, One Job Rule",
+        "body": "Signal Blue draws; Link Blue speaks; Ink names and acts; Sky focuses. A colour never borrows another's job: no blue headings, no sky accents, no ink links.",
         "section": "colors"
       },
       {
-        "name": "The Blue Words Rule",
-        "body": "Blue text and blue line icons always take Blue Text, never Clinic Signal Blue, so they stay legible on white, on Blue Wash and on the dark slip.",
-        "section": "colors"
-      },
-      {
-        "name": "The Band Stays Blue Rule",
-        "body": "The search band, the primary button and the badges keep Clinic Signal Blue with white in both themes; dark mode changes the ground around them, not the brand.",
-        "section": "colors"
-      },
-      {
-        "name": "The Sky Is Not a Fill Rule",
-        "body": "Focus Sky never carries text and never fills a button, badge or band: white on it is 2.33:1. It exists only as focus rings and selection.",
-        "section": "colors"
-      },
-      {
-        "name": "The One Plate Rule",
-        "body": "At most one reversed plate per screen, and on the public site that plate is the doctor page's WhatsApp contact bar. Demo markers are outlined in ink, never filled.",
+        "name": "The Two Values Rule",
+        "body": "Ink and white carry every screen. If a screen reads as \"blue\", too much colour has left its job.",
         "section": "colors"
       },
       {
         "name": "The Logo-Only Gradient Rule",
-        "body": "Gradients exist only inside the supplied logo artwork in `public/brand/`. Every surface in the interface is a flat colour.",
+        "body": "Gradients exist only inside the supplied PANIVO artwork in `public/brand/`. The interface itself is flat colour.",
         "section": "colors"
       },
       {
-        "name": "The Four Sizes Rule",
-        "body": "Only `--fs-s` 13px, `--fs-m` 16px, `--fs-l` 20px and `--fs-xl` 28px exist. A new role takes one of the four sizes and a weight; it never adds a fifth size.",
+        "name": "The Five Sizes Rule",
+        "body": "Only these five sizes exist (0.875, 1, 1.1875, 1.5, 2rem). A new element takes one of them; there is no sixth size and no fluid type.",
         "section": "typography"
       },
       {
-        "name": "The One Face Rule",
-        "body": "Readex Pro is the only family, self-hosted with the site; no external font service, no second family for numbers or display.",
+        "name": "The Ink Head Rule",
+        "body": "Every name and heading is bold Letterhead Ink. Secondary Text never sets a heading, and blue never does.",
         "section": "typography"
       },
       {
-        "name": "The Latin-Date Rule",
-        "body": "Dates are written YYYY/MM/DD in Latin digits, as on Saudi forms, in the source line beside every fact: «المصدر · تحقق YYYY/MM/DD».",
-        "section": "typography"
+        "name": "The Fixed Measure Rule",
+        "body": "The doctor page and long text hold at 36rem. Wider screens get more white paper, never longer lines.",
+        "section": "layout"
       },
       {
-        "name": "The Tinted Shadow Rule",
-        "body": "Light shadows are tinted with deep ink (rgba 0, 26, 137), dark shadows are black; both are soft and negative-spread. No hard offsets.",
+        "name": "The Whole Card Rule",
+        "body": "A card is shown whole or not at all: stacked on phones, gridded on wider screens, never cropped by the screen edge.",
+        "section": "layout"
+      },
+      {
+        "name": "The Glass Floats Rule",
+        "body": "Glass is reserved for controls that float over scrolling content: the top bar, the tab bar, the contact dock and the round back, share and save buttons. Cards, sheets, lists and text are never glass.",
         "section": "elevation"
       },
       {
-        "name": "The Two Heights Rule",
-        "body": "A surface either rests (slip shadow) or floats (float shadow). Bars attached to an edge stay flat with a hairline.",
-        "section": "elevation"
+        "name": "The One Ornament Rule",
+        "body": "The double rule is the only decoration in the system. Nothing else (dividers with flourishes, background patterns, corner marks, badges) is added to make a page feel finished.",
+        "section": "components"
+      },
+      {
+        "name": "The One Moment Rule",
+        "body": "The rule drawing under the doctor's name is the system's single authored motion. Everything else moves only in response to a touch.",
+        "section": "components"
+      },
+      {
+        "name": "The Control-Only Icon Rule",
+        "body": "An icon appears only where it is the control or names it: WhatsApp, call, search, heart, share, back, the three tabs, the FAQ plus and row chevrons. No icon decorates a fact, a heading or a line of meta.",
+        "section": "components"
       }
     ],
     "dos": [
-      "**Do** keep blue in whole regions (band, primary button, badges) in both themes, and use Blue Text for every blue word or line icon.",
-      "**Do** lead every slip and the doctor page with the doctor's round photo, or the first-letter circle until an approved photo exists.",
-      "**Do** put the source plus last-checked date («المصدر · تحقق YYYY/MM/DD») beside every fact on the doctor page.",
-      "**Do** keep the slip's anatomy: name, role, address and demo label at the start, photo at the end, a 1.5px dashed tear line, then the «الخبرة» cell and the heart plus WhatsApp action in the stub.",
-      "**Do** define every colour as a custom property with a light value and a dark value, and set dark values in both the `data-theme=\"dark\"` block and the `prefers-color-scheme: dark` block.",
-      "**Do** use only the four sizes (13, 16, 20, 28px) and the weights 400, 500 and 700 of Readex Pro.",
-      "**Do** keep press feedback to small scales on a 120ms `cubic-bezier(0.16, 1, 0.3, 1)`, and let `prefers-reduced-motion: reduce` cut transitions and animations.",
-      "**Do** keep touch targets at 2.75rem or larger and write every edge with logical properties.",
-      "**Do** mark demo profiles with the outlined Outline Ink label and the «تجريبي» notice strip."
+      "**Do** put the double rule (4px + 6px + 1px, Signal Blue) under every page title, section head, card head and the doctor's letterhead, and nowhere else.",
+      "**Do** set every name and heading in bold Letterhead Ink, at one of the five sizes.",
+      "**Do** keep WhatsApp (the ink plate) and call (the ink outline) together and side by side, WhatsApp first.",
+      "**Do** keep the doctor page in the order photo and name, rule, نبذة, يعالج, المعلومات, then one source and last-checked line for the whole profile, at the 36rem measure.",
+      "**Do** show doctors as whole cards: two stacked per specialty on a phone home, every card stacked on a phone list, an auto-fill grid from 48rem.",
+      "**Do** use liquid glass, with its solid paper fallback, for the top bar, the tab bar, the contact dock and the round floating buttons.",
+      "**Do** give every interactive element the 3px Focus Sky outline, and the whole card when its link is focused.",
+      "**Do** mark every demo profile with the ink-outlined «ملف تجريبي» label.",
+      "**Do** use the supplied logo artwork from `public/brand/` exactly as supplied."
     ],
     "donts": [
-      "**Don't** put white text on Focus Sky (2.33:1) or use it for anything but focus and selection.",
-      "**Don't** use Clinic Signal Blue for small blue text; it is a fill colour.",
-      "**Don't** add a second reversed plate to a screen, and don't fill demo markers.",
-      "**Don't** use gradients anywhere outside the supplied logo artwork, and don't recolour, stretch, shadow, filter or add effects to the logo or wordmark; dark mode swaps to the supplied transparent artwork instead.",
-      "**Don't** show star ratings, rating numbers, review counts, rank numbers, \"top\" ribbons or any visual that implies an order of merit; public order is set by the owner and never described.",
-      "**Don't** add verification badges, seals, stamps or «موثّق» wording; every listed doctor consented, and the facts with their sources carry the trust.",
-      "**Don't** use stock photos, generated faces or any portrait without the doctor's recorded approval.",
-      "**Don't** give clinics public pages or slips; a clinic appears only as the doctor's workplace in the address line and the facts.",
-      "**Don't** add a fifth type size or a second typeface."
+      "**Don't** show star ratings, rating numbers, review counts or rank numbers on any page, card or structured data.",
+      "**Don't** add decorative icons beside facts, headings or meta lines; icons are controls only.",
+      "**Don't** make content glass: cards, sheets, lists and text stay paper.",
+      "**Don't** use Focus Sky for anything but focus, or set headings or names in blue.",
+      "**Don't** introduce a sixth type size, a second typeface or fluid type.",
+      "**Don't** cut a card at the screen edge or turn a specialty into a sideways-scrolling shelf.",
+      "**Don't** add a second ornament or a second entrance animation.",
+      "**Don't** add a dark theme; the system is light only until the owner decides otherwise.",
+      "**Don't** add a verification badge or stamp; trust is shown as plain facts with their source.",
+      "**Don't** recolour, stretch, shadow or add gradients to the logo, and don't use gradients anywhere else.",
+      "**Don't** show a doctor's photo the doctor did not approve, or any stock portrait.",
+      "**Don't** take values from the static intro page (`public/intro/index.html`); it is outside this system."
     ]
   }
 }
