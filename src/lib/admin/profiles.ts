@@ -38,6 +38,7 @@ export interface AdminDoctor {
   languages: string[];
   years_experience: number | null;
   whatsapp: string;
+  phone: string;
   source: string;
   checked_at: string;
   status: DoctorStatus;
@@ -81,6 +82,19 @@ export function normalizeSaudiMobile(input: string | null): string {
   return `966${local}`;
 }
 
+/** A clinic phone for the call button: a Saudi mobile or landline, or a unified 9200 number. Empty is allowed. */
+export function normalizeSaudiPhone(input: string | null): string {
+  if (!input) return "";
+  const digits = input
+    .replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+    .replace(/\D/g, "")
+    .replace(/^00/, "");
+  if (/^9200\d{5}$/.test(digits)) return digits;
+  const local = digits.startsWith("966") ? digits.slice(3) : digits.replace(/^0/, "");
+  if (!/^(5\d{8}|1\d{8})$/.test(local)) throw new AdminError("رقم الاتصال غير صحيح. أمثلة صحيحة: 05XXXXXXXX أو 011XXXXXXX أو 9200XXXXX");
+  return `966${local}`;
+}
+
 export async function listAdminDoctors(db: Db): Promise<AdminDoctorRow[]> {
   return db.query<AdminDoctorRow>(
     `select d.id, d.slug, d.name, d.title, d.specialty, d.hospital, d.is_demo, d.is_hidden, d.status,
@@ -97,7 +111,7 @@ export async function getAdminDoctor(db: Db, id: string): Promise<AdminDoctor | 
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const [row] = await db.query<AdminDoctor>(
     `select d.id, d.slug, d.name, d.title, d.title_note, d.specialty, d.role, d.hospital, d.district, d.map_url, d.bio,
-       d.treats, d.languages, d.years_experience, d.whatsapp,
+       d.treats, d.languages, d.years_experience, d.whatsapp, d.phone,
        d.source, to_char(d.checked_at, 'YYYY-MM-DD') as checked_at, d.status,
        to_char(d.consent_date, 'YYYY-MM-DD') as consent_date, d.consent_method, d.consent_note, d.clinic_id, d.position,
        d.is_demo, d.is_hidden, (p.doctor_id is not null) as has_photo, p.permission_note as photo_permission_note
@@ -153,6 +167,7 @@ async function readDoctor(db: Db, values: Record<string, unknown>) {
     languages: listField(values, "languages", { max: 8, label: "اللغات" }),
     years_experience: numberField(values, "years_experience", { min: 0, max: 70, integer: true, label: "سنوات الخبرة" }),
     whatsapp: normalizeSaudiMobile(text(values, "whatsapp", { max: 30, label: "واتساب" })),
+    phone: normalizeSaudiPhone(text(values, "phone", { max: 30, label: "رقم الاتصال" })),
     source: text(values, "source", { required: true, max: 300, label: "المصدر" })!,
     checked_at: dateField(values, "checked_at", { required: true, label: "تاريخ التحقق" })!,
     status,
@@ -165,7 +180,7 @@ async function readDoctor(db: Db, values: Record<string, unknown>) {
 // Ratings are not entered by admins (the profile must not "rate itself").
 const COLUMNS = [
   "slug", "name", "title", "title_note", "specialty", "role", "hospital", "district", "map_url", "bio", "treats",
-  "languages", "years_experience", "whatsapp", "source", "checked_at", "status", "consent_date", "consent_method",
+  "languages", "years_experience", "whatsapp", "phone", "source", "checked_at", "status", "consent_date", "consent_method",
   "consent_note", "clinic_id", "position",
 ] as const;
 

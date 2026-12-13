@@ -1,7 +1,6 @@
 "use client";
 
 import { useFavorites } from "@/lib/favorites";
-import { TrashIcon } from "./Icons";
 
 /** Shown only when there is something to clear (an empty, disabled red row reads as an error). */
 export function ClearFavorites() {
@@ -18,9 +17,6 @@ export function ClearFavorites() {
             if (window.confirm("هل تريد مسح جميع المحفوظات من هذا الجهاز؟")) clear();
           }}
         >
-          <span className="row__icon">
-            <TrashIcon size={18} />
-          </span>
           <span className="row__text">مسح المحفوظات من هذا الجهاز ({ids.length})</span>
         </button>
       </li>

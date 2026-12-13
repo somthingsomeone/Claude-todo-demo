@@ -22,14 +22,14 @@ export function isDetailPath(pathname: string) {
   return /^\/riyadh\/[a-z]+\/[a-z0-9-]+$/.test(pathname);
 }
 
-/** Floating tab bar: it hovers above the bottom edge instead of sticking to it. */
+/** Floating tab bar in liquid glass: it hovers above the bottom edge, content passes beneath it. */
 export function BottomNav() {
   const pathname = usePathname();
   const { ids } = useFavorites();
   if (isDetailPath(pathname)) return null;
   const active = activeIndex(pathname);
   return (
-    <nav className="tabbar" aria-label="التنقل الرئيسي">
+    <nav className="tabbar glass" aria-label="التنقل الرئيسي">
       {NAV_ITEMS.map(({ href, label, Icon }, i) => (
         <Link key={href} href={href} className="tabbar__item" aria-current={i === active ? "page" : undefined}>
           <span className="tabbar__icon">

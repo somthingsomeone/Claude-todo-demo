@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { DoctorSlip } from "@/components/DoctorSlip";
-import { ChevronIcon, PlusIcon } from "@/components/Icons";
+import { DoctorCard } from "@/components/DoctorCard";
+import { PlusIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
-import { SearchBand } from "@/components/SearchBand";
+import { SpecialtyChips } from "@/components/Search";
 import { getDb } from "@/lib/db/client";
 import { listPublicDoctors } from "@/lib/data/doctors";
 import { isSpecialty, specialtyPath } from "@/lib/doctors";
@@ -41,25 +41,29 @@ export default async function SpecialtyLanding(props: PageProps<"/riyadh/[specia
           faqJsonLd(page.faqs),
         ]}
       />
-      <SearchBand title={page.title} tiles={false} />
 
       <div className="wrap page">
         <nav className="crumbs" aria-label="مسار الصفحة">
           <Link href="/">الرئيسية</Link>
-          <ChevronIcon size={14} />
+          <span className="crumbs__sep" aria-hidden="true">/</span>
           <span aria-current="page">{page.title}</span>
         </nav>
-
+        <h1 className="page__title">{page.title}</h1>
+        <div className="rule" aria-hidden="true" />
         <p className="page__lede">{page.intro}</p>
+        <SpecialtyChips current={specialty} />
 
-        <section aria-labelledby="list-title">
-          <h2 id="list-title" className="section-title">
-            {doctors.length > 0 ? `${doctors.length} ${doctors.length === 1 ? "ملف" : "ملفات"} في هذا التخصص` : "الأطباء"}
-          </h2>
+        <section className="sect" aria-labelledby="list-title">
+          <div className="sect__head">
+            <h2 id="list-title" className="sect__title">
+              {doctors.length > 0 ? `${doctors.length} ${doctors.length === 1 ? "طبيب" : doctors.length === 2 ? "طبيبان" : "أطباء"}` : "الأطباء"}
+            </h2>
+          </div>
+          <div className="rule" aria-hidden="true" />
           {doctors.length > 0 ? (
-            <div className="stack">
+            <div className="cards">
               {doctors.map((d) => (
-                <DoctorSlip key={d.slug} doctor={d} />
+                <DoctorCard key={d.slug} doctor={d} />
               ))}
             </div>
           ) : (
@@ -73,22 +77,25 @@ export default async function SpecialtyLanding(props: PageProps<"/riyadh/[specia
           )}
         </section>
 
-        <section aria-labelledby="faq-title">
-          <h2 id="faq-title" className="section-title">
-            أسئلة شائعة
-          </h2>
+        <section className="sect" aria-labelledby="faq-title">
+          <div className="sect__head">
+            <h2 id="faq-title" className="sect__title">
+              أسئلة شائعة
+            </h2>
+          </div>
+          <div className="rule" aria-hidden="true" />
           <div className="faq">
             {page.faqs.map((f) => (
               <details key={f.q}>
                 <summary>
                   {f.q}
-                  <PlusIcon size={20} className="icon" />
+                  <PlusIcon size={22} className="icon" />
                 </summary>
                 <p>{f.a}</p>
               </details>
             ))}
           </div>
-          <p className="updated fact__src--spaced">
+          <p className="updated">
             معلومات عامة وليست استشارة طبية. للتشخيص والعلاج راجع طبيبك، وفي الحالات الطارئة اتصل بالرقم 997 أو 911.
           </p>
         </section>

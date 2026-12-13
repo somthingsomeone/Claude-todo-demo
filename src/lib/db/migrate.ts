@@ -229,6 +229,16 @@ const MIGRATIONS: [name: string, sql: string][] = [
     end $$;
   `,
   ],
+  [
+    "0006_doctor_phone",
+    /* sql */ `
+    -- A number for the call button (the clinic's phone for this doctor). Optional:
+    -- without it the call button dials the clinic's WhatsApp number.
+    -- Stored as digits: a Saudi number in international form (966...) or a unified 9-digit number (9200...).
+    alter table doctors add column phone text not null default ''
+      check (phone = '' or phone ~ '^(9665[0-9]{8}|9661[0-9]{8}|9200[0-9]{5})$');
+  `,
+  ],
 ];
 
 export async function migrate(db: Db) {

@@ -25,7 +25,7 @@ PANIVO (بانيفو) is a mobile-first directory of **Saudi** doctors and physi
 
 - Specialties: جلدية، تجميل وليزر، عيون، أسنان، علاج طبيعي.
 - Launch city: Riyadh only. Every specialty × city page needs its own written text.
-- Contact is a WhatsApp deep link with a prefilled message; only click count + date per profile is stored.
+- Contact is a WhatsApp deep link with a prefilled message, plus a call button (the clinic's phone, else its WhatsApp number); only WhatsApp click count + date per profile is stored.
 - Admin workflow: draft → published (publishing needs a consent date), temporary hide, photo upload only with the doctor's approval, audit log. Correction/removal requests arrive by email (`CONTACT_EMAIL`); the site has no correction form.
 
 ## Capabilities and Constraints
@@ -43,10 +43,10 @@ PANIVO (بانيفو) is a mobile-first directory of **Saudi** doctors and physi
 
 - Name: PANIVO, Arabic بانيفو. Trademark check with SAIP still pending.
 - Logo: the owner's P mark (bar + D bowl + circle) and the lowercase geometric "panivo" wordmark, supplied as images (`public/brand/`). Do not recolor, stretch or add effects.
-- Colors fixed by the owner: #0061F3 primary, #14B4FF light, #001A89 dark; everything else white and light gray in light mode. Dark mode approved by the owner (2026-11-17): follows the phone, with a choice in Settings. Gradients only inside the logo.
+- Colors fixed by the owner: #0061F3 primary, #14B4FF light, #001A89 dark; everything else white and light gray. **Light only** (owner, 2026-12-13: dark mode removed as less professional). Gradients only inside the logo.
 - Arabic-first, right-to-left. Site copy is consistent Modern Standard Arabic (فصحى); no colloquial words mixed in.
 - A custom Arabic web font, self-hosted (no external font services).
-- Reference feel named by the owner: Saudi delivery apps such as HungerStation (large cards, swipeable shelves, very little text).
+- Reference feel (owner, 2026-12-13): a professional healthcare app, never a retail or delivery app. Generous space, nothing cramped, no small decorative icons. Liquid-glass translucency is welcome on floating controls (tab bar, contact dock), never on content.
 
 ## Evidence on Hand
 

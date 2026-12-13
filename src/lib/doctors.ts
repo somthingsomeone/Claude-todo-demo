@@ -40,6 +40,8 @@ export interface Doctor {
   yearsExperience: number | null;
   /** International format without "+", e.g. 9665XXXXXXXX. Empty when unknown. */
   whatsapp: string;
+  /** Clinic phone for calls (digits, 966… or 9200…); empty means call the WhatsApp number. */
+  phone: string;
   source: string;
   checkedAt: string;
   /** Last time the profile was edited (YYYY-MM-DD). */
@@ -95,6 +97,13 @@ export function filterDoctors(
 }
 
 export const WHATSAPP_MESSAGE = "السلام عليكم، وصلتُ إليكم عن طريق بانيفو (PANIVO)، وأودّ الاستفسار عن موعد.";
+
+/** tel: link for the call button: the clinic phone, else the clinic's WhatsApp number. */
+export function callLink(d: Pick<Doctor, "phone" | "whatsapp">): string | null {
+  const n = d.phone || d.whatsapp;
+  if (!n) return null;
+  return n.startsWith("966") ? `tel:+${n}` : `tel:${n}`;
+}
 
 export function whatsappLink(d: Doctor): string | null {
   if (!d.whatsapp) return null;

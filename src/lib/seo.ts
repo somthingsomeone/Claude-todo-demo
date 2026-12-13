@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { type Doctor, displayName, doctorPath, specialtyName, specialtyPath } from "./doctors";
+import { type Doctor, callLink, displayName, doctorPath, specialtyName, specialtyPath } from "./doctors";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_NAME_EN } from "./site";
 import { SPECIALTY_PAGES, type Faq } from "./specialty-content";
 
@@ -76,6 +76,7 @@ export function doctorJsonLd(d: Doctor): JsonLdObject {
     description: d.bio || `${d.role} — ${d.hospital}`,
     medicalSpecialty: `https://schema.org/${SPECIALTY_PAGES[d.specialty].schemaSpecialty}`,
     ...(d.photo ? { image: absoluteUrl(d.photo) } : {}),
+    ...(!d.demo && callLink(d) ? { telephone: callLink(d)!.slice("tel:".length) } : {}),
     knowsLanguage: d.languages,
     address: {
       "@type": "PostalAddress",

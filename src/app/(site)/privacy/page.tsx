@@ -16,14 +16,13 @@ export const metadata: Metadata = pageMetadata({
  * Written from an audit of the code (keep in sync with it — see CLAUDE.md):
  * - Visitors: no account, no cookies, no analytics, no external fonts/embeds.
  * - Favourites: localStorage on the device only.
- * - WhatsApp clicks: per-profile daily count only.
+ * - WhatsApp clicks: per-profile daily count only. Call button: a tel: link, nothing recorded.
  * - Abuse protection: keyed hash of IP in rate_limits, deleted after ~1 day.
  * - Corrections/removals: by email only (no form). Older form requests, if any, keep name, email,
  *   relationship, profile, message, consent time until erased (CORRECTION_RETENTION_DAYS).
  * - Admins: email/name/role + Supabase login cookies; audit log of their changes.
- * - Doctors: professional data, clinic WhatsApp, consent record, photo with approval. No nationality data.
+ * - Doctors: professional data, clinic WhatsApp and phone, consent record, photo with approval. No nationality data.
  * - Providers: Vercel (hosting), Supabase (database + admin login emails), the mailbox provider of CONTACT_EMAIL.
- * - Theme choice: localStorage on the device only.
  */
 export default function PrivacyPage() {
   return (
@@ -45,8 +44,8 @@ export default function PrivacyPage() {
         <li>يمكنك تصفّح الموقع <b>دون حساب</b> ودون تقديم أي بيانات.</li>
         <li>لا نستخدم ملفات تعريف الارتباط (الكوكيز) للزوار، ولا أدوات تحليل أو تتبع أو إعلانات. والخط المستخدم مستضاف على موقعنا نفسه، ولا يوجد محتوى مضمَّن من جهات خارجية.</li>
         <li>
-          <b>المحفوظات والمظهر</b>: الأطباء الذين تحفظهم، واختيارك للمظهر (فاتح أو داكن)، يُحفظون على جهازك فقط (في ذاكرة
-          المتصفح) ولا تصل إلينا. ويمكنك مسح المحفوظات من صفحة الإعدادات أو بمسح بيانات المتصفح.
+          <b>المحفوظات</b>: الأطباء الذين تحفظهم يُحفظون على جهازك فقط (في ذاكرة المتصفح) ولا تصل إلينا. ويمكنك مسحها من صفحة
+          الإعدادات أو بمسح بيانات المتصفح.
         </li>
         <li>
           <b>عدّاد واتساب</b>: عند ضغطك زر واتساب نحسب ضغطة واحدة لملف الطبيب مع التاريخ فقط، ولا نحفظ في هذا العدّاد أي بيانات
@@ -58,7 +57,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           <b>الروابط الخارجية</b>: ينقلك زر واتساب ورابط الخريطة إلى واتساب أو خرائط Google، وتسري عليك سياسات الخصوصية الخاصة
-          بهما من تلك اللحظة.
+          بهما من تلك اللحظة. ويفتح زر «اتصال» تطبيق الهاتف في جهازك، ولا نسجّل أي شيء عن المكالمة.
         </li>
       </ul>
 
@@ -81,7 +80,7 @@ export default function PrivacyPage() {
       <ul>
         <li>
           ننشر بياناتك المهنية <b>بموافقتك</b>: الاسم، واللقب المهني، والتخصص، والمسمّى، والعيادة أو المستشفى، والحي، والنبذة،
-          والحالات التي تعالجها، واللغات، وسنوات الخبرة، ورقم واتساب العيادة، مع مصدر المعلومات وتاريخ آخر تحقق منها.
+          والحالات التي تعالجها، واللغات، وسنوات الخبرة، ورقم واتساب العيادة ورقم الاتصال بها، مع مصدر المعلومات وتاريخ آخر تحقق منها.
         </li>
         <li>نحفظ سجلًا داخليًا لموافقتك (التاريخ والطريقة وملاحظة قصيرة)، ولا ننشره.</li>
         <li>لا تُنشر صورتك إلا بعد موافقتك عليها.</li>

@@ -3,8 +3,7 @@
 import Link from "next/link";
 import type { Doctor } from "@/lib/doctors";
 import { useFavorites } from "@/lib/favorites";
-import { DoctorSlip } from "./DoctorSlip";
-import { HeartIcon } from "./Icons";
+import { DoctorCard } from "./DoctorCard";
 
 export function FavoritesView({ doctors }: { doctors: Doctor[] }) {
   const { ids } = useFavorites();
@@ -13,21 +12,19 @@ export function FavoritesView({ doctors }: { doctors: Doctor[] }) {
 
   return (
     <section className="wrap page" aria-labelledby="fav-title">
-      <div>
-        <h1 id="fav-title" className="page__title">
-          المحفوظات
-        </h1>
-        <p className="page__lede">الأطباء الذين حفظتهم، محفوظون على هذا الجهاز فقط.</p>
-      </div>
+      <h1 id="fav-title" className="page__title">
+        المحفوظات
+      </h1>
+      <div className="rule" aria-hidden="true" />
+      <p className="page__lede">الأطباء الذين حفظتهم، محفوظون على هذا الجهاز فقط.</p>
       {saved.length > 0 ? (
-        <div className="stack">
+        <div className="cards sect">
           {saved.map((d) => (
-            <DoctorSlip key={d.slug} doctor={d} />
+            <DoctorCard key={d.slug} doctor={d} />
           ))}
         </div>
       ) : (
-        <div className="empty">
-          <HeartIcon size={28} className="icon muted" />
+        <div className="empty empty--spaced">
           <p className="empty__title">لم تحفظ أي طبيب بعد</p>
           <p className="muted">اضغط رمز القلب في بطاقة أي طبيب ليظهر هنا.</p>
           <Link href="/" className="btn">

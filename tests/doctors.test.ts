@@ -8,6 +8,7 @@ const DOCTORS: Doctor[] = DEMO_DOCTORS.map(({ rating: _r, ratingCount: _c, ratin
   clinicSlug: null,
   mapUrl: null,
   whatsapp: "",
+  phone: "",
   photo: null,
   demo: true,
 }));
@@ -56,5 +57,23 @@ describe("whatsapp", () => {
     const link = whatsappLink({ ...base, whatsapp: "966500000000" });
     expect(link).toMatch(/^https:\/\/wa\.me\/966500000000\?text=/);
     expect(decodeURIComponent(link!.split("text=")[1])).toContain("بانيفو (PANIVO)");
+  });
+});
+
+describe("call button", () => {
+  it("dials the clinic phone, else the WhatsApp number, else nothing", async () => {
+    const { callLink } = await import("@/lib/doctors");
+    expect(callLink({ phone: "966114567890", whatsapp: "966501234567" })).toBe("tel:+966114567890");
+    expect(callLink({ phone: "", whatsapp: "966501234567" })).toBe("tel:+966501234567");
+    expect(callLink({ phone: "920012345", whatsapp: "" })).toBe("tel:920012345");
+    expect(callLink({ phone: "", whatsapp: "" })).toBeNull();
+  });
+  it("accepts Saudi mobiles, landlines and unified numbers only", async () => {
+    const { normalizeSaudiPhone } = await import("@/lib/admin/profiles");
+    expect(normalizeSaudiPhone("0114567890")).toBe("966114567890");
+    expect(normalizeSaudiPhone("+966 50 123 4567")).toBe("966501234567");
+    expect(normalizeSaudiPhone("٩٢٠٠١٢٣٤٥")).toBe("920012345");
+    expect(normalizeSaudiPhone("")).toBe("");
+    expect(() => normalizeSaudiPhone("12345")).toThrow();
   });
 });

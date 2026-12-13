@@ -14,8 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-icon.png">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0f1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 <!-- canonical is added at launch, once the domain is pointed: <link rel="canonical" href="https://[domain]/intro"> -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -49,23 +48,6 @@
   --ly-scale: 0.98;
 }
 </style>
-<style>
-/* dark mode: follows the phone, or the choice saved in the app's Settings (localStorage "panivo-theme") */
-:root[data-theme="dark"] {
-  --p-bg: #0b0f1a; --p-surface: #151b2b; --p-ink: #eef1f8; --p-muted: #aab2c9;
-  --p-accent: #8db4ff; --p-accent-ink: #0b0f1a; --p-action: #0061f3; --p-action-ink: #ffffff;
-}
-:root[data-theme="dark"] .pv { --pv-text: #eef1f8; --pv-muted: #aab2c9; --pv-line: #273049; --pv-ground: #0b0f1a; --pv-wash: #17284a; --pv-card: #151b2b; --pv-blue-text: #8db4ff; --pv-ink: #9db8ff; --pv-plate: #0061f3; }
-:root[data-theme="dark"] .hero--centred .hero__window, :root[data-theme="dark"] #specialties .frame { background: #0052cc; }
-:root[data-theme="dark"] #steps .panel, :root[data-theme="dark"] #faq .pv-fix { background: #151b2b; }
-:root[data-theme="dark"] .app.ui { --fx-bg: #151b2b; --fx-ink: #eef1f8; }
-:root[data-theme="dark"] .app > .app__pane { --pv-fade: #151b2b; }
-:root[data-theme="dark"] .app > .app__pane--list { --pv-fade: #0b0f1a; }
-:root[data-theme="dark"] .nav__logo .logo-light, :root[data-theme="dark"] .pv-win__bar .logo-light { display: none; }
-.logo-dark { display: none; }
-:root[data-theme="dark"] .logo-dark { display: inline; }
-</style>
-<script>try{var t=localStorage.getItem("panivo-theme");document.documentElement.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="/intro/assets/ui/base.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="/intro/assets/backgrounds/backgrounds.js"></script>
@@ -221,7 +203,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"هل استخدام بانيفو مجاني؟","acceptedAnswer":{"@type":"Answer","text":"نعم. البحث وقراءة الملفات ومراسلة العيادة لا تكلّفك شيئًا، ولا تحتاج إلى حساب."}},
 {"@type":"Question","name":"هل أحجز الموعد من الموقع؟","acceptedAnswer":{"@type":"Answer","text":"لا. يفتح زر واتساب محادثة مع العيادة، وتتفق معها على الموعد مباشرة."}},
-{"@type":"Question","name":"من أين تأتي معلومات الطبيب؟","acceptedAnswer":{"@type":"Answer","text":"من مصدر نذكره بجانب كل معلومة، مثل الموقع الرسمي للعيادة، مع تاريخ آخر تحقق منها."}},
+{"@type":"Question","name":"من أين تأتي معلومات الطبيب؟","acceptedAnswer":{"@type":"Answer","text":"من مصدر نذكره في ملف الطبيب، مثل الموقع الرسمي للعيادة، مع تاريخ آخر تحقق منه."}},
 {"@type":"Question","name":"هل يعلم الطبيب أن ملفه منشور؟","acceptedAnswer":{"@type":"Answer","text":"نعم. لا ننشر أي ملف دون موافقة الطبيب، ولا نعرض صورته إلا بإذنه."}},
 {"@type":"Question","name":"وجدت معلومة خاطئة، فماذا أفعل؟","acceptedAnswer":{"@type":"Answer","text":"راسلنا بالبريد الإلكتروني المذكور في صفحة طلب التصحيح، فنراجع رسالتك ونحدّث الملف."}},
 {"@type":"Question","name":"هل يصلح بانيفو للحالات الطارئة؟","acceptedAnswer":{"@type":"Answer","text":"لا. بانيفو دليل معلومات وليس جهة رعاية صحية. في الحالات الطارئة اتصل بالرقم 997 أو 911."}}]}</script>
@@ -241,7 +223,7 @@
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">انتقل إلى المحتوى</a>
-    <a class="nav__logo" href="#top"><img class="logo-light" src="/brand/wordmark-header.webp" alt="بانيفو PANIVO" width="480" height="154"><img class="logo-dark" src="/brand/wordmark-footer.webp" alt="بانيفو PANIVO" width="480" height="156"></a>
+    <a class="nav__logo" href="#top"><img src="/brand/wordmark-header.webp" alt="بانيفو PANIVO" width="480" height="154"></a>
     <nav class="nav__links" aria-label="الرئيسية">
       <div class="nav__item"><a class="nav__link" href="#app">الملف</a></div>
       <div class="nav__item"><a class="nav__link" href="#steps">الخطوات</a></div>
@@ -296,7 +278,7 @@
       </div>
       <div class="hero__window" role="img" aria-label="بانيفو يعرض نتيجة البحث عن تقويم الأسنان: ملف طبيب، وزر مراسلة العيادة عبر واتساب">
         <div class="ly-piece pv pv-win" aria-hidden="true">
-          <div class="pv-win__bar"><img class="logo-light" src="/brand/wordmark-header.webp" alt="" width="480" height="154"><img class="logo-dark" src="/brand/wordmark-footer.webp" alt="" width="480" height="156"><span class="sp"></span><span>الرياض · أسنان</span></div>
+          <div class="pv-win__bar"><img src="/brand/wordmark-header.webp" alt="" width="480" height="154"><span class="sp"></span><span>الرياض · أسنان</span></div>
           <div class="pv-win__body">
             <div class="pv-side">
               <div class="pv-search"><svg><use href="#find"/></svg>تقويم الأسنان</div>
@@ -326,7 +308,7 @@
       <div class="grid grid--top">
         <h2 class="span-5" id="app-h">ملف كل طبيب في صفحة واحدة</h2>
         <div class="span-6 start-7 stack-4">
-          <p class="muted">تختار التخصص فتظهر قائمة الأطباء، ثم تفتح الملف فتجد العيادة والحي وسنوات الخبرة واللغات، وبجانب كل معلومة مصدرها وتاريخ آخر تحقق منها.</p>
+          <p class="muted">تختار التخصص فتظهر قائمة الأطباء، ثم تفتح الملف فتجد العيادة والحي وسنوات الخبرة واللغات، مع مصدر المعلومات وتاريخ آخر تحقق منها.</p>
           <p><a class="link" href="/riyadh/dermatology">افتح قسم الجلدية</a></p>
         </div>
       </div>
@@ -391,7 +373,7 @@
         <article class="card card--row card--open span-4">
           <span class="step-num">2</span>
           <h3>اقرأ ملف الطبيب</h3>
-          <p>ترى صورته وعيادته وحيّه وخبرته، وبجانب كل معلومة مصدرها وتاريخ التحقق.</p>
+          <p>ترى نبذته وما يعالجه، ثم عيادته وحيّه وخبرته، مع مصدر المعلومات وتاريخ التحقق.</p>
           <div class="panel" role="img" aria-label="ملف طبيبة بصورتها، وتحته الخبرة مع مصدرها وتاريخ التحقق">
             <div class="pv-piece pv" aria-hidden="true" style="display:grid;gap:8px">
               <div class="pv-slip">
@@ -500,7 +482,7 @@
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>هل استخدام بانيفو مجاني؟</h3><p>نعم. البحث وقراءة الملفات ومراسلة العيادة لا تكلّفك شيئًا، ولا تحتاج إلى حساب.</p></div>
           <div class="faq__item"><h3>هل أحجز الموعد من الموقع؟</h3><p>لا. يفتح زر واتساب محادثة مع العيادة، وتتفق معها على الموعد مباشرة.</p></div>
-          <div class="faq__item"><h3>من أين تأتي معلومات الطبيب؟</h3><p>من مصدر نذكره بجانب كل معلومة، مثل الموقع الرسمي للعيادة، مع تاريخ آخر تحقق منها.</p></div>
+          <div class="faq__item"><h3>من أين تأتي معلومات الطبيب؟</h3><p>من مصدر نذكره في ملف الطبيب، مثل الموقع الرسمي للعيادة، مع تاريخ آخر تحقق منه.</p></div>
           <div class="faq__item"><h3>هل يعلم الطبيب أن ملفه منشور؟</h3><p>نعم. لا ننشر أي ملف دون موافقة الطبيب، ولا نعرض صورته إلا بإذنه.</p></div>
           <div class="faq__item"><h3>وجدت معلومة خاطئة، فماذا أفعل؟</h3><p>راسلنا بالبريد الإلكتروني المذكور في صفحة طلب التصحيح، فنراجع رسالتك ونحدّث الملف.</p></div>
           <div class="faq__item"><h3>هل يصلح بانيفو للحالات الطارئة؟</h3><p>لا. بانيفو دليل معلومات وليس جهة رعاية صحية. في الحالات الطارئة اتصل بالرقم 997 أو 911.</p></div>

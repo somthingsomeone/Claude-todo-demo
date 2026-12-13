@@ -9,7 +9,7 @@ export function ShareButton({ title }: { title: string }) {
   return (
     <button
       type="button"
-      className="round-btn"
+      className="round-btn glass"
       aria-label={copied ? "نُسخ الرابط" : "مشاركة"}
       onClick={async () => {
         const url = window.location.href;

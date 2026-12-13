@@ -41,7 +41,7 @@ Arabic-first (RTL) directory of Saudi doctors and physiotherapists in **Riyadh**
 - Next.js (App Router, `src/app`), Postgres (local PGlite in `.data/`, Supabase in production), Vercel hosting.
 - Read `node_modules/next/dist/docs/` before using a Next.js API you're unsure of (this Next version has breaking changes).
 - DB migrations live in `src/lib/db/migrate.ts` — never edit one that already ran; add a new one.
-- Design: the system is recorded in `DESIGN.md` (verification-stamp direction: Readex Pro self-hosted, four type sizes, brand blues on white and light gray, grouped lists, spring motion, reduced-motion support). Light only for now; dark mode is an open decision for the owner.
+- Design: the system is recorded in `DESIGN.md` (the doctor's letterhead: Readex Pro self-hosted, brand blues on white and light gray, generous space, no decorative icons, liquid-glass floating controls only, reduced-motion support). **Light only** (owner's decision). Never a retail or delivery-app look.
 - Checks before pushing: `npm test`, `npm run typecheck`, `npm run build`.
 
 ## Environment variables

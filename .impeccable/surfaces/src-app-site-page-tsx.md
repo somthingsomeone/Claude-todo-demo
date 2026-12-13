@@ -13,19 +13,26 @@ Constraints: brand blues #0061F3 / #14B4FF / #001A89 on white and light gray, gr
 
 ## Direction contract
 
-THESIS: Every profile carries a verification stamp: a round ink-blue seal holding the consent and last-checked date, pressed next to the facts it vouches for. It refuses the category default of a white list of interchangeable doctor cards with star ratings and stock portraits.
+THESIS: Each doctor is presented as the clinic's own letterhead: the approved photo, the name set large in ink blue, a double blue rule under the head, then the letter's sections in reading order (نبذة، يعالج، المعلومات). It refuses the category default of cramped card stacks with icon rows, small text and ratings, and the retail-app shelf look.
 
-OWN-WORLD: White slips on a light-gray counter. One sturdy Arabic sans (Readex Pro) at four sizes. #0061F3 owns whole regions (the search field band, active states); #001A89 is stamp ink and the single reversed plate per screen; #14B4FF only for selection and focus. Cards are slips with a dashed tear line between the facts and the contact stub. The stamp is the only ornament.
+OWN-WORLD: White paper on white and the lightest gray; generous margins (24px phone gutters, 40px+ between sections, more space above a heading than below). Readex Pro, a five-step fixed scale. Ink #001A89 for names, headings and the reversed WhatsApp plate; #0061F3 for the letterhead double rule, links and selection fills; #14B4FF for focus only. No decorative icons; icons only where they are the control (WhatsApp, call, search, heart, back, tabs). Floating chrome (tab bar, contact dock, detail buttons) in liquid-glass translucency at the owner's request, because content scrolls beneath it; content surfaces are never glass. Light only.
 
-STORY: The visitor sees that every doctor here was checked, believes it because the date and source sit beside each fact, and taps WhatsApp.
+STORY: The visitor searches or picks a specialty, reads one doctor's letterhead in a calm order, and contacts the clinic by WhatsApp or a call.
 
-FIRST VIEWPORT: Top bar: wordmark (start), favourites (end). Below, a full-width #0061F3 band holding one large white search field and five specialty tiles. Then the first shelf title and the start of large swipeable slips (about 1.2 visible), each with name, role, clinic, district, stamp, and a WhatsApp stub. Floating tab bar above the bottom edge.
+FIRST VIEWPORT: Top bar: wordmark (start), «ما هو بانيفو؟» (end). A generous search sheet: a large ink headline, one line beneath, a 64px search field, and example searches as tappable lines; the five specialties as text chips. Then the first specialty heading over the double rule and the first letterhead card (photo, name, role, clinic, experience, WhatsApp + call). Floating glass tab bar above the bottom edge.
 
-FORM: Appointment slip with a verification stamp, grounded candidate 4 of 7. Signature move: the stamp presses onto a slip when it enters view (scale 1.12 to 1, ink settles), static under reduced motion. seed:06449bd6aa703122
-Raises: fixed-cell grid (split-flap board), one face at a strict four-step scale (bitmap specimen), one reversed #001A89 plate per screen for WhatsApp (timetable rack), brand blue owns whole regions (guide map).
+FORM: The doctor's letterhead (referral-letter paper), grounded candidate 3 of 7. seed:d65b456c6db9a0fe
+Signature move: the letterhead double rule (4px + 1px, 6px apart, #0061F3) under every doctor head and section head; it is the page's one ornament.
+Raises:
+- From the orienteering map: one colour, one meaning; blue is the rule and links, ink is names and the contact plate, sky is focus.
+- From the dark developer console: the contact actions stand alone in deliberate empty space (the dock holds nothing else).
+- From the centre-rail reference setting: a fixed reading measure on the doctor page (about 36rem); wide screens add margin, never line length.
+- From the doujin catalog: on wide screens doctors repack as whole cards in a grid, never cut cards.
+- From the transit diagram: the chosen specialty stays marked in the chips while you browse it.
+- From Ikeda's datamatics: two values carry the page (ink and white); colour is reserved for its jobs.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-## Owner change (2026-11-17)
+## History
 
-The verification stamp is retired: every listed doctor consents, so the owner removed «موثّق» and asked for the doctor's photo in its place. The slip and the doctor page now lead with the photo (a first-letter circle until a photo is approved and uploaded). Dark mode added (follows the phone, choice in Settings). Doctors only: no public clinic pages; home is one shelf per specialty. Corrections by email. DESIGN.md records the system as built; where this contract's THESIS, OWN-WORLD and signature move mention the stamp, this note supersedes them.
+2026-11-17: verification-stamp world (retired: the owner removed «موثّق», asked for photos, then dark mode). 2026-12-13: owner asked for a full redesign: no delivery-app reference, research the best doctor apps, generous space, no small decorative icons, doctor page ordered bio → treats → facts, light only, WhatsApp + call, liquid-glass inspiration for floating chrome. Direction chosen from three rendered options: the letterhead.

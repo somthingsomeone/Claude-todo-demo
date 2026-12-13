@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { DoctorSlip } from "@/components/DoctorSlip";
+import { DoctorCard } from "@/components/DoctorCard";
 import { JsonLd } from "@/components/JsonLd";
-import { SearchBand } from "@/components/SearchBand";
+import { SearchSheet } from "@/components/Search";
 import { Shelf } from "@/components/Shelf";
 import { getDb } from "@/lib/db/client";
 import { listPublicDoctors } from "@/lib/data/doctors";
@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-/** Home is the app: the search band, then one swipeable shelf per specialty. */
+/** Home is the app: the search sheet, then one section per specialty. */
 export default async function HomePage() {
   await connection();
   const doctors = await listPublicDoctors(await getDb());
@@ -26,7 +26,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={organizationJsonLd()} />
-      <SearchBand title="ابحث عن طبيبك في الرياض" />
+      <SearchSheet />
 
       <div className="wrap">
         {doctors.length === 0 ? (
@@ -46,7 +46,7 @@ export default async function HomePage() {
                 more={{ href: specialtyPath(s), label: `عرض الكل (${list.length})` }}
               >
                 {list.slice(0, 10).map((d) => (
-                  <DoctorSlip key={d.slug} doctor={d} />
+                  <DoctorCard key={d.slug} doctor={d} />
                 ))}
               </Shelf>
             );

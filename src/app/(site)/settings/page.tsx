@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ClearFavorites } from "@/components/ClearFavorites";
-import { ThemePicker } from "@/components/ThemePicker";
-import { ChevronIcon, DocIcon, EditIcon, InfoIcon, SearchIcon, ShieldIcon } from "@/components/Icons";
+import { ChevronIcon } from "@/components/Icons";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "الإعدادات",
-  description: "المظهر، والتعريف ببانيفو، والشروط والخصوصية، وطلب التصحيح.",
+  description: "التعريف ببانيفو، والشروط والخصوصية، وطلب التصحيح.",
   path: "/settings",
   noindex: true,
 });
 
 const LINKS = [
-  { href: "/intro", label: "ما هو بانيفو؟", Icon: SearchIcon },
-  { href: "/about", label: "من نحن وكيف نتحقق", Icon: InfoIcon },
-  { href: "/terms", label: "الشروط والأحكام", Icon: DocIcon },
-  { href: "/privacy", label: "سياسة الخصوصية", Icon: ShieldIcon },
-  { href: "/corrections", label: "طلب تصحيح أو إزالة", Icon: EditIcon },
+  { href: "/intro", label: "ما هو بانيفو؟" },
+  { href: "/about", label: "من نحن وكيف نتحقق" },
+  { href: "/terms", label: "الشروط والأحكام" },
+  { href: "/privacy", label: "سياسة الخصوصية" },
+  { href: "/corrections", label: "طلب تصحيح أو إزالة" },
 ];
 
 export default function SettingsPage() {
@@ -26,14 +25,11 @@ export default function SettingsPage() {
       <h1 id="settings-title" className="page__title">
         الإعدادات
       </h1>
-      <ThemePicker />
+      <div className="rule" aria-hidden="true" />
       <ul className="group">
-        {LINKS.map(({ href, label, Icon }) => (
+        {LINKS.map(({ href, label }) => (
           <li key={href}>
             <Link href={href} className="row row--link">
-              <span className="row__icon">
-                <Icon size={18} />
-              </span>
               <span className="row__text">{label}</span>
               <ChevronIcon size={18} className="row__chev" />
             </Link>

@@ -21,7 +21,7 @@ const PUBLIC_COLUMNS = `
   d.slug, d.name, d.title, d.specialty, d.role,
   coalesce(c.name, d.hospital) as hospital, case when ${clinicWhere()} then c.slug end as clinic_slug,
   coalesce(c.district, d.district) as district, coalesce(c.map_url, d.map_url) as map_url,
-  d.bio, d.treats, d.languages, d.years_experience, d.whatsapp,
+  d.bio, d.treats, d.languages, d.years_experience, d.whatsapp, d.phone,
   d.source, to_char(d.checked_at, 'YYYY-MM-DD') as checked_at, to_char(d.updated_at, 'YYYY-MM-DD') as updated_at,
   d.is_demo, extract(epoch from p.uploaded_at)::bigint as photo_version`;
 
@@ -46,6 +46,7 @@ interface Row {
   languages: string[];
   years_experience: number | null;
   whatsapp: string;
+  phone: string;
   source: string;
   checked_at: string;
   updated_at: string;
@@ -69,6 +70,7 @@ function toDoctor(r: Row): Doctor {
     languages: r.languages,
     yearsExperience: r.years_experience,
     whatsapp: r.whatsapp,
+    phone: r.phone,
     photo: r.photo_version === null ? null : `/photos/${r.slug}?v=${r.photo_version}`,
     source: r.source,
     checkedAt: r.checked_at,

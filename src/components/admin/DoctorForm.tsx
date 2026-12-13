@@ -122,6 +122,17 @@ export function DoctorForm({
               placeholder="مثال: 05XXXXXXXX"
             />
           </label>
+          <label className="field">
+            <span>رقم الاتصال (اختياري)</span>
+            <input
+              name="phone"
+              dir="ltr"
+              inputMode="tel"
+              defaultValue={v("phone", doctor?.phone ? (doctor.phone.startsWith("966") ? `0${doctor.phone.slice(3)}` : doctor.phone) : "")}
+              placeholder="مثال: 011XXXXXXX"
+            />
+            <small>رقم العيادة لزر «اتصال». إن تُرك فارغًا يتصل الزر برقم واتساب العيادة.</small>
+          </label>
         </div>
       </fieldset>
 

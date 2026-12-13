@@ -3,23 +3,14 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { connection } from "next/server";
 import { FavoriteButton } from "@/components/FavoriteButton";
-import {
-  ArrowIcon,
-  BriefcaseIcon,
-  BuildingIcon,
-  ChevronIcon,
-  EditIcon,
-  GlobeIcon,
-  PinIcon,
-  SpecialtyIcon,
-} from "@/components/Icons";
+import { ArrowIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { ShareButton } from "@/components/ShareButton";
 import { DoctorPhoto } from "@/components/DoctorPhoto";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { ContactButtons } from "@/components/ContactButtons";
 import { getDb } from "@/lib/db/client";
 import { getPublicDoctor } from "@/lib/data/doctors";
-import { displayName, formatDate, doctorPath, specialtyName, specialtyPath, whatsappLink } from "@/lib/doctors";
+import { displayName, formatDate, doctorPath, specialtyName, specialtyPath } from "@/lib/doctors";
 import { doctorBreadcrumb, doctorDescription, doctorJsonLd, pageMetadata } from "@/lib/seo";
 import { SPECIALTY_PAGES } from "@/lib/specialty-content";
 
@@ -46,9 +37,8 @@ export default async function DoctorPage(props: PageProps<"/riyadh/[specialty]/[
   if (!d) notFound();
   if (d.specialty !== specialty) permanentRedirect(doctorPath(d));
 
-  const wa = whatsappLink(d);
   const mapUrl = d.mapUrl;
-  const src = `${d.source} · تحقق ${formatDate(d.checkedAt)}`;
+  const src = `المصدر: ${d.source} · آخر تحقق ${formatDate(d.checkedAt)}`;
   const page = SPECIALTY_PAGES[d.specialty];
 
   return (
@@ -56,148 +46,101 @@ export default async function DoctorPage(props: PageProps<"/riyadh/[specialty]/[
       <JsonLd data={[doctorJsonLd(d), doctorBreadcrumb(d)]} />
 
       <div className="detail-bar">
-        <Link href={specialtyPath(d.specialty)} className="round-btn" aria-label={`رجوع إلى ${page.title}`}>
+        <Link href={specialtyPath(d.specialty)} className="round-btn glass" aria-label={`رجوع إلى ${page.title}`}>
           <ArrowIcon size={22} />
         </Link>
         <div className="detail-bar__end">
           <ShareButton title={displayName(d)} />
-          <FavoriteButton slug={d.slug} name={displayName(d)} className="round-btn" />
+          <FavoriteButton slug={d.slug} name={displayName(d)} className="round-btn glass" />
         </div>
       </div>
 
-      <nav className="crumbs" aria-label="مسار الصفحة">
-        <Link href="/">الرئيسية</Link>
-        <ChevronIcon size={14} />
-        <Link href={specialtyPath(d.specialty)}>{page.title}</Link>
-        <ChevronIcon size={14} />
-        <span aria-current="page">{displayName(d)}</span>
-      </nav>
+      <header className="letterhead">
+        <DoctorPhoto doctor={d} size="lg" />
+        <h1 className="letterhead__name">{displayName(d)}</h1>
+        <p className="letterhead__role">
+          {d.role} · {d.hospital}
+        </p>
+        <p className="letterhead__tags">
+          <Link href={specialtyPath(d.specialty)} className="label">
+            {specialtyName(d.specialty)}
+          </Link>
+          {d.demo && <span className="label label--demo">ملف تجريبي</span>}
+        </p>
+      </header>
+      <div className="rule" aria-hidden="true" />
 
-      <div className="page">
-        <header className="profile-slip">
-          <div className="profile-slip__top">
-            <DoctorPhoto doctor={d} size="lg" />
-            <div>
-              <h1 className="profile-slip__name">{displayName(d)}</h1>
-              <p className="profile-slip__role">{d.role}</p>
-              <p className="profile-slip__tags">
-                <Link href={specialtyPath(d.specialty)} className="label">
-                  <SpecialtyIcon slug={d.specialty} size={14} />
-                  {specialtyName(d.specialty)}
-                </Link>
-                {d.demo && <span className="label label--demo">ملف تجريبي</span>}
-              </p>
-            </div>
-          </div>
-        </header>
-
-        <section aria-labelledby="facts-title">
-          <h2 id="facts-title" className="section-title">
-            المعلومات
+      {d.bio && (
+        <section className="part" aria-labelledby="bio-title">
+          <h2 id="bio-title" className="part__title">
+            نبذة
           </h2>
-          <ul className="group">
-            <li className="fact">
-              <span className="row__icon">
-                <BuildingIcon size={18} />
-              </span>
-              <span className="fact__label">العيادة</span>
-              <span className="fact__value">{d.hospital}</span>
-              <span className="fact__src">{src}</span>
-            </li>
-            <li className="fact">
-              <span className="row__icon">
-                <PinIcon size={18} />
-              </span>
-              <span className="fact__label">الحي</span>
-              <span className="fact__value">
-                {d.district}
-                {mapUrl && !d.demo && (
-                  <>
-                    {" · "}
-                    <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="link">
-                      الخريطة
-                    </a>
-                  </>
-                )}
-              </span>
-              <span className="fact__src">{src}</span>
-            </li>
-            {d.yearsExperience !== null && (
-              <li className="fact">
-                <span className="row__icon">
-                  <BriefcaseIcon size={18} />
-                </span>
-                <span className="fact__label">الخبرة</span>
-                <span className="fact__value">{d.yearsExperience} سنة</span>
-                <span className="fact__src">{src}</span>
-              </li>
-            )}
-            {d.languages.length > 0 && (
-              <li className="fact">
-                <span className="row__icon">
-                  <GlobeIcon size={18} />
-                </span>
-                <span className="fact__label">اللغات</span>
-                <span className="fact__value">{d.languages.join("، ")}</span>
-                <span className="fact__src">{src}</span>
-              </li>
-            )}
+          <p>{d.bio}</p>
+        </section>
+      )}
+
+      {d.treats.length > 0 && (
+        <section className="part" aria-labelledby="treats-title">
+          <h2 id="treats-title" className="part__title">
+            {d.specialty === "physio" ? "يساعد في" : "يعالج"}
+          </h2>
+          <ul className="treats">
+            {d.treats.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
           </ul>
         </section>
+      )}
 
-        {d.bio && (
-          <section aria-labelledby="bio-title">
-            <h2 id="bio-title" className="section-title">
-              نبذة
-            </h2>
-            <div className="group group--pad">
-              <p>{d.bio}</p>
-              <p className="fact__src">{src}</p>
+      <section className="part" aria-labelledby="facts-title">
+        <h2 id="facts-title" className="part__title">
+          المعلومات
+        </h2>
+        <dl className="facts">
+          <div>
+            <dt>العيادة</dt>
+            <dd>{d.hospital}</dd>
+          </div>
+          <div>
+            <dt>الحي</dt>
+            <dd>
+              {d.district}
+              {mapUrl && !d.demo && (
+                <>
+                  {" · "}
+                  <a href={mapUrl} target="_blank" rel="noopener noreferrer" className="link">
+                    الخريطة
+                  </a>
+                </>
+              )}
+            </dd>
+          </div>
+          {d.yearsExperience !== null && (
+            <div>
+              <dt>الخبرة</dt>
+              <dd>{d.yearsExperience} سنة</dd>
             </div>
-          </section>
-        )}
-
-        {d.treats.length > 0 && (
-          <section aria-labelledby="treats-title">
-            <h2 id="treats-title" className="section-title">
-              {d.specialty === "physio" ? "يساعد في" : "يعالج"}
-            </h2>
-            <div className="group group--pad">
-              <ul className="chips">
-                {d.treats.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-              <p className="fact__src fact__src--spaced">
-                {src}
-              </p>
+          )}
+          {d.languages.length > 0 && (
+            <div>
+              <dt>اللغات</dt>
+              <dd>{d.languages.join("، ")}</dd>
             </div>
-          </section>
-        )}
+          )}
+        </dl>
+        {/* one source for the whole profile: every fact above comes from it */}
+        <span className="src">{src}</span>
+      </section>
 
-        <ul className="group">
-          <li>
-            <Link href={`/corrections?profile=${d.slug}`} className="row row--link">
-              <span className="row__icon">
-                <EditIcon size={18} />
-              </span>
-              <span className="row__text">
-                طلب تصحيح أو إزالة
-                <small>راسلنا بالبريد إن وجدت معلومة غير دقيقة في هذا الملف</small>
-              </span>
-              <ChevronIcon size={18} className="row__chev" />
-            </Link>
-          </li>
-        </ul>
-      </div>
+      <p className="fix">
+        <Link href={`/corrections?profile=${d.slug}`} className="link">
+          طلب تصحيح أو إزالة
+        </Link>
+        <small>إن وجدت معلومة غير دقيقة في هذا الملف فراسلنا بالبريد.</small>
+      </p>
 
-      <div className="contact-bar">
-        <WhatsAppButton
-          slug={d.slug}
-          href={wa}
-          label={wa ? `تواصل مع العيادة عبر واتساب` : d.demo ? "التواصل غير متاح في الملف التجريبي" : "رقم التواصل غير متوفر"}
-          className="contact-bar__btn"
-        />
+      <div className="dock glass">
+        <ContactButtons doctor={d} long />
       </div>
     </article>
   );
